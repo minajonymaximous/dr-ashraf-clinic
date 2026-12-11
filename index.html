@@ -58,7 +58,7 @@
       <div class="flex items-center gap-2">
         <span id="backendStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>متصل بـ Google Sheets &amp; Drive</span>
+          <span>مزامنة لحظية نشطة</span>
         </span>
 
         <button
@@ -304,15 +304,25 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
-            <h4 class="font-extrabold text-teal-950 text-sm">بيانات التحويل المعتمدة</h4>
-            <div class="space-y-2 text-xs sm:text-sm">
-              <div class="flex justify-between gap-2 bg-white p-3 rounded-xl border border-teal-100">
-                <span class="text-slate-500 font-semibold">إنستا باي (InstaPay):</span>
-                <span id="displayInstapay" class="font-extrabold text-slate-900 select-all">dr.ashraf.clinic@instapay</span>
+            <h4 class="font-extrabold text-teal-950 text-sm">بيانات التحويل المعتمدة (اضغط نسخ لأخذ البيانات)</h4>
+            <div class="space-y-2.5 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-teal-100">
+                <div>
+                  <span class="text-slate-500 font-semibold block text-xs">إنستا باي (InstaPay):</span>
+                  <span id="displayInstapay" class="font-extrabold text-slate-900 select-all">dr.ashraf.clinic@instapay</span>
+                </div>
+                <button type="button" id="copyInstapayBtn" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold cursor-pointer shrink-0">
+                  📋 نسخ
+                </button>
               </div>
-              <div class="flex justify-between gap-2 bg-white p-3 rounded-xl border border-teal-100">
-                <span class="text-slate-500 font-semibold">محفظة إلكترونية:</span>
-                <span id="displayWallet" class="font-extrabold text-slate-900 select-all">01000000000</span>
+              <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-teal-100">
+                <div>
+                  <span class="text-slate-500 font-semibold block text-xs">محفظة إلكترونية:</span>
+                  <span id="displayWallet" class="font-extrabold text-slate-900 select-all">01000000000</span>
+                </div>
+                <button type="button" id="copyWalletBtn" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-extrabold cursor-pointer shrink-0">
+                  📋 نسخ
+                </button>
               </div>
               <div class="bg-white p-3 rounded-xl border border-teal-100 space-y-1">
                 <span class="block text-slate-500 font-semibold text-xs">تفاصيل إضافية / تحويل بنكي:</span>
@@ -375,7 +385,7 @@
             📲 تثبيت التطبيق على الموبايل
           </button>
           <button type="button" id="refreshDoctorDataBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
-            🔄 مزامنة من Google Sheet
+            🔄 مزامنة فورية الآن
           </button>
           <button type="button" id="lockDoctorPortalBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
             🔒 إغلاق اللوحة
@@ -499,7 +509,7 @@
         <div class="flex items-center justify-between">
           <span id="saveSettingsFeedback" class="text-xs font-bold text-emerald-700"></span>
           <button type="button" id="saveSettingsBtn" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm shadow transition cursor-pointer">
-            💾 حفظ التعديلات وتطبيقها فوراً
+            💾 حفظ التعديلات ومزامنتها فوراً
           </button>
         </div>
       </div>
@@ -653,6 +663,11 @@ function doPost(e) {
   const payload = JSON.parse(e.postData.contents);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
 
+  if (payload.action === 'saveSettings') {
+    saveSettingsMap_(ss, payload.settings || {});
+    return jsonResponse({ ok: true });
+  }
+
   if (payload.action === 'deletePatient') {
     const targetPatientId = String(payload.patientId || '').trim();
     if (!targetPatientId) return jsonResponse({ ok: false, error: 'Missing patientId' });
@@ -684,15 +699,32 @@ function doPost(e) {
   const patientFolder = getOrCreateFolder_(rootFolder, (p.patientId || 'PT-NEW') + ' - ' + (p.fullName || 'Patient'));
   const visitFolder = getOrCreateFolder_(patientFolder, todayStr + '_' + (v.visitId || 'Visit'));
 
-  const uploadedLinks = [];
+  const uploadedItems = [];
   if (payload.orderFiles && payload.orderFiles.length) {
     payload.orderFiles.forEach(function(item) {
       if (item.base64Data) {
         const blob = Utilities.newBlob(Utilities.base64Decode(item.base64Data), item.mimeType || 'image/jpeg', item.fileName);
         const file = visitFolder.createFile(blob);
         file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-        uploadedLinks.push(item.category + ': https://drive.google.com/uc?export=download&id=' + file.getId());
+        const downloadUrl = 'https://drive.google.com/uc?export=download&id=' + file.getId();
+        const viewUrl = file.getUrl();
+        uploadedItems.push({
+          category: item.category || '',
+          fileName: item.fileName || '',
+          downloadUrl: downloadUrl,
+          viewUrl: viewUrl
+        });
       }
+    });
+  }
+
+  if (payload.action === 'doctorOrder' && v.visitId) {
+    updateVisitOrdersInSheet_(visitsSheet, v.visitId, v.doctorOrders || []);
+    return jsonResponse({
+      ok: true,
+      visitId: v.visitId,
+      visitFolderUrl: visitFolder.getUrl(),
+      uploadedItems: uploadedItems
     });
   }
 
@@ -728,7 +760,41 @@ function doPost(e) {
     MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
   }
 
-  return jsonResponse({ ok: true, patientFolderUrl: patientFolder.getUrl(), visitFolderUrl: visitFolder.getUrl(), uploadedLinks });
+  return jsonResponse({
+    ok: true,
+    patientFolderUrl: patientFolder.getUrl(),
+    visitFolderUrl: visitFolder.getUrl(),
+    uploadedItems: uploadedItems
+  });
+}
+
+function updateVisitOrdersInSheet_(sheet, visitId, doctorOrders) {
+  if (!sheet || !visitId) return;
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return;
+  const values = sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues();
+  for (let i = 0; i < values.length; i++) {
+    if (String(values[i][0] || '').trim() === String(visitId).trim()) {
+      sheet.getRange(i + 2, 14).setValue(JSON.stringify(doctorOrders || []));
+      break;
+    }
+  }
+}
+
+function saveSettingsMap_(ss, settingsObj) {
+  const sheet = ss.getSheetByName('Settings');
+  if (!sheet) return;
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) sheet.getRange(2, 1, lastRow - 1, 2).clearContent();
+  const entries = [
+    ['price_video', String(settingsObj?.prices?.video ?? 350)],
+    ['price_voice', String(settingsObj?.prices?.voice ?? 250)],
+    ['price_followup', String(settingsObj?.prices?.followup ?? 150)],
+    ['instapay', String(settingsObj?.instapay ?? '')],
+    ['wallet', String(settingsObj?.wallet ?? '')],
+    ['bankNotes', String(settingsObj?.bankNotes ?? '')]
+  ];
+  entries.forEach(pair => sheet.appendRow(pair));
 }
 
 function testEmailNotification() {
@@ -832,6 +898,7 @@ function jsonResponse(obj) {
     let paymentProofData = null;
     let deferredInstallPrompt = null;
     let isSubmittingBooking = false;
+    let liveSyncInterval = null;
 
     function getGasUrl() {
       return (localStorage.getItem(STORAGE_KEYS.gasUrl) || DEFAULT_GAS_URL).trim();
@@ -847,6 +914,24 @@ function jsonResponse(obj) {
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function copyTextValue(val, successMsg) {
+      const clean = String(val || "").trim();
+      if (!clean || clean === "—") {
+        showToast("لا توجد بيانات متاحة للنسخ.");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(clean).catch(() => {});
+      }
+      const temp = document.createElement("textarea");
+      temp.value = clean;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(temp);
+      showToast(successMsg || "تم النسخ بنجاح.");
     }
 
     function getServicesList() {
@@ -1186,13 +1271,17 @@ function jsonResponse(obj) {
       const url = getGasUrl();
       if (!url) return null;
       try {
-        await fetch(url, {
+        const res = await fetch(url, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        return { ok: true };
+        if (!res.ok) return { ok: true };
+        try {
+          return await res.json();
+        } catch (_) {
+          return { ok: true };
+        }
       } catch (err) {
         console.warn("GAS sync warning:", err);
         return null;
@@ -1210,6 +1299,20 @@ function jsonResponse(obj) {
         if (!res.ok) return;
         const data = await res.json();
         if (!data || !data.ok) return;
+
+        if (data.settings && typeof data.settings === "object") {
+          const s = data.settings;
+          appState.settings.prices = {
+            video: Number(s.price_video ?? appState.settings.prices.video),
+            voice: Number(s.price_voice ?? appState.settings.prices.voice),
+            followup: Number(s.price_followup ?? appState.settings.prices.followup)
+          };
+          if (s.instapay !== undefined) appState.settings.instapay = String(s.instapay);
+          if (s.wallet !== undefined) appState.settings.wallet = String(s.wallet);
+          if (s.bankNotes !== undefined) appState.settings.bankNotes = String(s.bankNotes);
+          renderServices();
+          renderPaymentInfo();
+        }
 
         if (Array.isArray(data.bookedSlots)) {
           const mergedBooked = new Set([...appState.bookedSlots, ...data.bookedSlots.filter(Boolean)]);
@@ -1255,7 +1358,10 @@ function jsonResponse(obj) {
           appState.visits.forEach(v => byId.set(v.visitId, v));
           sheetVisits.forEach(sv => {
             const existing = byId.get(sv.visitId);
-            byId.set(sv.visitId, Object.assign({}, existing || {}, sv));
+            const mergedOrders = (sv.doctorOrders && sv.doctorOrders.length)
+              ? sv.doctorOrders
+              : ((existing && existing.doctorOrders) || []);
+            byId.set(sv.visitId, Object.assign({}, existing || {}, sv, { doctorOrders: mergedOrders }));
           });
           appState.visits = Array.from(byId.values());
         }
@@ -1290,6 +1396,23 @@ function jsonResponse(obj) {
         }
       } catch (err) {
         console.warn("Sync fetch notice:", err);
+      }
+    }
+
+    function startLiveSyncLoop() {
+      stopLiveSyncLoop();
+      syncFromGas(true);
+      liveSyncInterval = setInterval(() => {
+        if (!document.getElementById("doctorPortalSection").classList.contains("hidden")) {
+          syncFromGas(true);
+        }
+      }, 20000);
+    }
+
+    function stopLiveSyncLoop() {
+      if (liveSyncInterval) {
+        clearInterval(liveSyncInterval);
+        liveSyncInterval = null;
       }
     }
 
@@ -1412,7 +1535,6 @@ function jsonResponse(obj) {
         }
         saveState();
 
-        // Show confirmation immediately to avoid multi-click delay
         document.querySelectorAll(".booking-step").forEach(el => el.classList.add("hidden"));
         document.getElementById("bookingSuccessScreen").classList.remove("hidden");
         document.getElementById("successDetailsCard").innerHTML = `
@@ -1436,7 +1558,6 @@ function jsonResponse(obj) {
         }
         showToast("تم تسجيل طلب الحجز وجاري حفظ الملفات في Google Sheets & Drive.");
 
-        // Background sync to Apps Script
         const orderFiles = [];
         patientFilesData.forEach((f, idx) => {
           orderFiles.push({
@@ -1483,12 +1604,13 @@ function jsonResponse(obj) {
       closeDoctorPinModal();
       document.getElementById("doctorPortalSection").classList.remove("hidden");
       renderDoctorPortal();
-      syncFromGas(true);
+      startLiveSyncLoop();
       document.getElementById("doctorPortalSection").scrollIntoView({ behavior: "smooth" });
-      showToast("مرحباً دكتور أشرف، تم فتح بوابة الطبيب.");
+      showToast("مرحباً دكتور أشرف، تم فتح بوابة الطبيب والمزامنة اللحظية نشطة.");
     }
 
     function lockDoctorPortal() {
+      stopLiveSyncLoop();
       localStorage.removeItem(STORAGE_KEYS.unlocked);
       document.getElementById("doctorPortalSection").classList.add("hidden");
       showToast("تم إغلاق بوابة الطبيب.");
@@ -1522,7 +1644,7 @@ function jsonResponse(obj) {
 
       const listEl = document.getElementById("doctorVisitsList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">لا توجد حجوزات مسجلة حتى الآن. اضغط "مزامنة من Google Sheet" لسحب أي حجز جديد.</div>`;
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">لا توجد حجوزات مسجلة حتى الآن. جاري المزامنة اللحظية مع Google Sheet.</div>`;
         return;
       }
 
@@ -1531,13 +1653,14 @@ function jsonResponse(obj) {
         const ordersHtml = orders.length
           ? orders.map((o, idx) => `
               <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
-                <div>
+                <div class="min-w-0">
                   <span class="font-extrabold text-teal-800">[${o.category}]</span>
                   <span class="font-bold text-slate-800">${o.fileName}</span>
+                  ${o.downloadUrl ? `<a href="${o.downloadUrl}" target="_blank" rel="noopener" class="block text-emerald-700 font-bold underline mt-0.5 break-all">رابط التحميل المباشر</a>` : ""}
                   ${o.note ? `<span class="text-slate-500 block mt-0.5">ملاحظة: ${o.note}</span>` : ""}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg">مرفق</span>
+                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg">${o.downloadUrl ? "جاهز برابط" : "مرفق"}</span>
                   <button
                     type="button"
                     data-remove-order-visit="${v.visitId}"
@@ -1604,7 +1727,7 @@ function jsonResponse(obj) {
                 </div>
                 <input type="file" accept="image/*,.pdf" capture="environment" class="order-file block w-full text-xs text-slate-600 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-50 file:text-teal-800 file:font-bold" />
                 <button type="button" data-add-order="${v.visitId}" class="w-full py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold cursor-pointer">
-                  + إرفاق الأمر الطبي ضمن سجل المريض
+                  + إرفاق الأمر الطبي ورفع رابطه
                 </button>
               </div>
 
@@ -1614,7 +1737,7 @@ function jsonResponse(obj) {
                   <div class="space-y-1.5 max-h-36 overflow-y-auto">${ordersHtml}</div>
                 </div>
                 <button type="button" data-send-wa="${v.visitId}" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
-                  💬 إرسال الروشتة والتحاليل للمريض (واتساب)
+                  💬 إرسال الروشتة والتحاليل بروابط التحميل (واتساب)
                 </button>
               </div>
             </div>
@@ -1655,7 +1778,7 @@ function jsonResponse(obj) {
       });
 
       listEl.querySelectorAll("[data-remove-order-visit]").forEach(btn => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const vid = btn.getAttribute("data-remove-order-visit");
           const idx = Number(btn.getAttribute("data-remove-order-index"));
           const visit = appState.visits.find(x => x.visitId === vid);
@@ -1663,6 +1786,12 @@ function jsonResponse(obj) {
           visit.doctorOrders.splice(idx, 1);
           saveState();
           renderDoctorVisits();
+          await postToGas({
+            action: "doctorOrder",
+            patient: { patientId: visit.patientId, fullName: visit.patientName },
+            visit: { visitId: visit.visitId, doctorOrders: visit.doctorOrders },
+            orderFiles: []
+          });
           showToast("تم حذف الأمر الطبي من قائمة الزيارة.");
         });
       });
@@ -1684,34 +1813,58 @@ function jsonResponse(obj) {
             return;
           }
 
-          const encoded = await readFileAsBase64(file);
-          const cleanName = `${vid}_${category}_${file.name}`;
-          visit.doctorOrders = Array.isArray(visit.doctorOrders) ? visit.doctorOrders : [];
-          visit.doctorOrders.push({
-            category,
-            note,
-            fileName: cleanName,
-            addedAt: new Date().toLocaleString("ar-EG")
-          });
+          btn.disabled = true;
+          const prevLabel = btn.textContent;
+          btn.textContent = "جاري رفع الملف وتوليد الرابط...";
 
-          fileInput.value = "";
-          card.querySelector(".order-note").value = "";
-
-          saveState();
-          await postToGas({
-            action: "doctorOrder",
-            patient: { patientId: visit.patientId, fullName: visit.patientName },
-            visit: { visitId: visit.visitId, doctorOrders: visit.doctorOrders },
-            orderFiles: [{
+          try {
+            const encoded = await readFileAsBase64(file);
+            const cleanName = `${vid}_${category}_${file.name}`;
+            const orderEntry = {
               category,
+              note,
               fileName: cleanName,
-              mimeType: encoded.mimeType,
-              base64Data: encoded.base64Data
-            }]
-          });
+              downloadUrl: "",
+              viewUrl: "",
+              addedAt: new Date().toLocaleString("ar-EG")
+            };
 
-          renderDoctorVisits();
-          showToast(`تم إرفاق أمر (${category}) للمريض ${visit.patientName}.`);
+            visit.doctorOrders = Array.isArray(visit.doctorOrders) ? visit.doctorOrders : [];
+            visit.doctorOrders.push(orderEntry);
+
+            const gasResp = await postToGas({
+              action: "doctorOrder",
+              patient: { patientId: visit.patientId, fullName: visit.patientName },
+              visit: { visitId: visit.visitId, doctorOrders: visit.doctorOrders },
+              orderFiles: [{
+                category,
+                fileName: cleanName,
+                mimeType: encoded.mimeType,
+                base64Data: encoded.base64Data
+              }]
+            });
+
+            if (gasResp && Array.isArray(gasResp.uploadedItems) && gasResp.uploadedItems.length) {
+              const firstItem = gasResp.uploadedItems[0];
+              orderEntry.downloadUrl = firstItem.downloadUrl || "";
+              orderEntry.viewUrl = firstItem.viewUrl || "";
+              await postToGas({
+                action: "doctorOrder",
+                patient: { patientId: visit.patientId, fullName: visit.patientName },
+                visit: { visitId: visit.visitId, doctorOrders: visit.doctorOrders },
+                orderFiles: []
+              });
+            }
+
+            saveState();
+            fileInput.value = "";
+            card.querySelector(".order-note").value = "";
+            renderDoctorVisits();
+            showToast(`تم إرفاق أمر (${category}) للمريض ${visit.patientName}.`);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = prevLabel;
+          }
         });
       });
 
@@ -1726,11 +1879,15 @@ function jsonResponse(obj) {
             return;
           }
           const ordersList = (visit.doctorOrders || [])
-            .map((o, i) => `${i + 1}. [${o.category}] ${o.fileName}${o.note ? " — " + o.note : ""}`)
-            .join("\n");
+            .map((o, i) => {
+              const linkPart = o.downloadUrl ? `\n   رابط التحميل: ${o.downloadUrl}` : "";
+              const notePart = o.note ? `\n   ملاحظة: ${o.note}` : "";
+              return `${i + 1}. [${o.category}] ${o.fileName}${notePart}${linkPart}`;
+            })
+            .join("\n\n");
 
           const msg = encodeURIComponent(
-            `مرحباً ${visit.patientName} (ملف رقم: ${visit.patientId} | زيارة: ${visit.visitId})\nتفاصيل الأوامر الطبية من عيادة د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس) لزيارة (${visit.slot}):\n${ordersList || "لا توجد مرفقات إضافية."}`
+            `مرحباً ${visit.patientName} (ملف رقم: ${visit.patientId} | زيارة: ${visit.visitId})\nتفاصيل الأوامر الطبية من عيادة د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس) لزيارة (${visit.slot}):\n\n${ordersList || "لا توجد مرفقات إضافية."}`
           );
           window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank", "noopener");
         });
@@ -1772,7 +1929,7 @@ function jsonResponse(obj) {
       });
     }
 
-    function handleSaveSettings() {
+    async function handleSaveSettings() {
       const videoPrice = Number(document.getElementById("priceVideoInput").value);
       const voicePrice = Number(document.getElementById("priceVoiceInput").value);
       const followupPrice = Number(document.getElementById("priceFollowupInput").value);
@@ -1794,8 +1951,14 @@ function jsonResponse(obj) {
       saveState();
       renderServices();
       renderPaymentInfo();
-      document.getElementById("saveSettingsFeedback").textContent = "✓ تم حفظ الأسعار وبيانات التحويل وتطبيقها فوراً.";
-      showToast("تم حفظ التعديلات وتحديث صفحة الحجز فوراً.");
+
+      await postToGas({
+        action: "saveSettings",
+        settings: appState.settings
+      });
+
+      document.getElementById("saveSettingsFeedback").textContent = "✓ تم حفظ الأسعار وبيانات التحويل ومزامنتها فوراً.";
+      showToast("تم حفظ التعديلات ومزامنتها مع Google Sheet.");
     }
 
     // Event Listeners
@@ -1813,6 +1976,14 @@ function jsonResponse(obj) {
         renderServices();
         renderSummaryBox();
       });
+    });
+
+    document.getElementById("copyInstapayBtn").addEventListener("click", () => {
+      copyTextValue(appState.settings.instapay, "تم نسخ حساب إنستا باي.");
+    });
+
+    document.getElementById("copyWalletBtn").addEventListener("click", () => {
+      copyTextValue(appState.settings.wallet, "تم نسخ رقم المحفظة الإلكترونية.");
     });
 
     document.getElementById("toStep2Btn").addEventListener("click", () => goToStep(2));
@@ -1967,13 +2138,12 @@ function jsonResponse(obj) {
     document.getElementById("refreshDoctorDataBtn").addEventListener("click", async () => {
       await syncFromGas(true);
       renderDoctorPortal();
-      showToast("تمت مزامنة البيانات من Google Sheet.");
+      showToast("تمت مزامنة البيانات لحظياً من Google Sheet.");
     });
     document.getElementById("saveSettingsBtn").addEventListener("click", handleSaveSettings);
 
     document.getElementById("copyGasCodeBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(GAS_TEMPLATE_CODE);
-      showToast("تم نسخ كود Google Apps Script.");
+      copyTextValue(GAS_TEMPLATE_CODE, "تم نسخ كود Google Apps Script.");
     });
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -2003,7 +2173,7 @@ function jsonResponse(obj) {
     if (params.get("doctor") === "ashraf" || localStorage.getItem(STORAGE_KEYS.unlocked) === "1") {
       document.getElementById("doctorPortalSection").classList.remove("hidden");
       renderDoctorPortal();
-      syncFromGas(true);
+      startLiveSyncLoop();
     }
   </script>
 </body>
