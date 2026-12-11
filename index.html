@@ -1494,17 +1494,26 @@ function jsonResponse(obj) {
       listEl.innerHTML = filtered.map(v => {
         const orders = Array.isArray(v.doctorOrders) ? v.doctorOrders : [];
         const ordersHtml = orders.length
-          ? orders.map(o => `
+          ? orders.map((o, idx) => `
               <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
                 <div>
                   <span class="font-extrabold text-teal-800">[${o.category}]</span>
                   <span class="font-bold text-slate-800">${o.fileName}</span>
                   ${o.note ? `<span class="text-slate-500 block mt-0.5">ملاحظة: ${o.note}</span>` : ""}
                 </div>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">مرفق</span>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg">مرفق</span>
+                  <button
+                    type="button"
+                    data-remove-order-visit="${v.visitId}"
+                    data-remove-order-index="${idx}"
+                    title="حذف الأمر الطبي"
+                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold cursor-pointer"
+                  >✕</button>
+                </div>
               </div>
             `).join("")
-          : `<p class="text-xs text-slate-400">لم تُضاف أوامر طبية لهذه الزيارة بعد.</p>`;
+          : `<p class="text-xs text-slate-400">لم تُضاف أوامر طبية لهذه الزيارة بعد. يمكنك إضافة تحاليل أو روشتة أو أشعة تحت بعضها.</p>`;
 
         const statusBadgeClass =
           v.paymentStatus === "مؤكد الدفع"
@@ -1610,6 +1619,19 @@ function jsonResponse(obj) {
         });
       });
 
+      listEl.querySelectorAll("[data-remove-order-visit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-remove-order-visit");
+          const idx = Number(btn.getAttribute("data-remove-order-index"));
+          const visit = appState.visits.find(x => x.visitId === vid);
+          if (!visit || !Array.isArray(visit.doctorOrders)) return;
+          visit.doctorOrders.splice(idx, 1);
+          saveState();
+          renderDoctorVisits();
+          showToast("تم حذف الأمر الطبي من قائمة الزيارة.");
+        });
+      });
+
       listEl.querySelectorAll("[data-add-order]").forEach(btn => {
         btn.addEventListener("click", async () => {
           const vid = btn.getAttribute("data-add-order");
@@ -1636,6 +1658,9 @@ function jsonResponse(obj) {
             fileName: cleanName,
             addedAt: new Date().toLocaleString("ar-EG")
           });
+
+          fileInput.value = "";
+          card.querySelector(".order-note").value = "";
 
           saveState();
           await postToGas({
