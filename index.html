@@ -719,12 +719,22 @@ function doPost(e) {
   }
 
   if (payload.action === 'doctorOrder' && v.visitId) {
-    updateVisitOrdersInSheet_(visitsSheet, v.visitId, v.doctorOrders || []);
+    const updatedOrders = Array.isArray(v.doctorOrders) ? v.doctorOrders.slice() : [];
+    if (uploadedItems.length && updatedOrders.length) {
+      const lastIdx = updatedOrders.length - 1;
+      updatedOrders[lastIdx] = Object.assign({}, updatedOrders[lastIdx], {
+        downloadUrl: uploadedItems[0].downloadUrl || updatedOrders[lastIdx].downloadUrl || '',
+        viewUrl: uploadedItems[0].viewUrl || updatedOrders[lastIdx].viewUrl || '',
+        visitFolderUrl: visitFolder.getUrl()
+      });
+    }
+    updateVisitOrdersInSheet_(visitsSheet, v.visitId, updatedOrders, visitFolder.getUrl());
     return jsonResponse({
       ok: true,
       visitId: v.visitId,
       visitFolderUrl: visitFolder.getUrl(),
-      uploadedItems: uploadedItems
+      uploadedItems: uploadedItems,
+      doctorOrders: updatedOrders
     });
   }
 
@@ -768,7 +778,7 @@ function doPost(e) {
   });
 }
 
-function updateVisitOrdersInSheet_(sheet, visitId, doctorOrders) {
+function updateVisitOrdersInSheet_(sheet, visitId, doctorOrders, visitFolderUrl) {
   if (!sheet || !visitId) return;
   const lastRow = sheet.getLastRow();
   if (lastRow < 2) return;
@@ -776,6 +786,9 @@ function updateVisitOrdersInSheet_(sheet, visitId, doctorOrders) {
   for (let i = 0; i < values.length; i++) {
     if (String(values[i][0] || '').trim() === String(visitId).trim()) {
       sheet.getRange(i + 2, 14).setValue(JSON.stringify(doctorOrders || []));
+      if (visitFolderUrl && !String(values[i][10] || '').trim()) {
+        sheet.getRange(i + 2, 11).setValue(visitFolderUrl);
+      }
       break;
     }
   }
@@ -1276,11 +1289,11 @@ function jsonResponse(obj) {
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) return { ok: true };
+        const text = await res.text();
         try {
-          return await res.json();
+          return JSON.parse(text);
         } catch (_) {
-          return { ok: true };
+          return { ok: true, rawText: text };
         }
       } catch (err) {
         console.warn("GAS sync warning:", err);
@@ -1347,6 +1360,7 @@ function jsonResponse(obj) {
               slot: String(row.Slot || ""),
               complaint: String(row.Complaint || ""),
               triageAlert: row.Triage_Alert === "عاجل" || row.Triage_Alert === true,
+              visitFolderUrl: String(row.Patient_Files_URL || ""),
               paymentStatus: String(row.Payment_Status || "قيد انتظار تأكيد الدفع"),
               doctorOrders: Array.isArray(parsedOrders) ? parsedOrders : [],
               doctorNotes: String(row.Doctor_Notes || ""),
@@ -1361,7 +1375,10 @@ function jsonResponse(obj) {
             const mergedOrders = (sv.doctorOrders && sv.doctorOrders.length)
               ? sv.doctorOrders
               : ((existing && existing.doctorOrders) || []);
-            byId.set(sv.visitId, Object.assign({}, existing || {}, sv, { doctorOrders: mergedOrders }));
+            byId.set(sv.visitId, Object.assign({}, existing || {}, sv, {
+              doctorOrders: mergedOrders,
+              visitFolderUrl: sv.visitFolderUrl || (existing && existing.visitFolderUrl) || ""
+            }));
           });
           appState.visits = Array.from(byId.values());
         }
@@ -1524,6 +1541,7 @@ function jsonResponse(obj) {
           patientFilesCount: patientFilesData.length,
           paymentStatus: "قيد انتظار تأكيد الدفع",
           paymentProofName: paymentProofData.name,
+          visitFolderUrl: "",
           doctorOrders: [],
           doctorNotes: "",
           createdAt: new Date().toLocaleString("ar-EG")
@@ -1574,12 +1592,16 @@ function jsonResponse(obj) {
           base64Data: paymentProofData.base64Data
         });
 
-        await postToGas({
+        const createResp = await postToGas({
           action: "createBooking",
           patient: patientObj,
           visit: visitObj,
           orderFiles
         });
+        if (createResp && createResp.visitFolderUrl) {
+          visitObj.visitFolderUrl = createResp.visitFolderUrl;
+          saveState();
+        }
       } finally {
         isSubmittingBooking = false;
         submitBtn.disabled = false;
@@ -1651,26 +1673,29 @@ function jsonResponse(obj) {
       listEl.innerHTML = filtered.map(v => {
         const orders = Array.isArray(v.doctorOrders) ? v.doctorOrders : [];
         const ordersHtml = orders.length
-          ? orders.map((o, idx) => `
-              <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
-                <div class="min-w-0">
-                  <span class="font-extrabold text-teal-800">[${o.category}]</span>
-                  <span class="font-bold text-slate-800">${o.fileName}</span>
-                  ${o.downloadUrl ? `<a href="${o.downloadUrl}" target="_blank" rel="noopener" class="block text-emerald-700 font-bold underline mt-0.5 break-all">رابط التحميل المباشر</a>` : ""}
-                  ${o.note ? `<span class="text-slate-500 block mt-0.5">ملاحظة: ${o.note}</span>` : ""}
+          ? orders.map((o, idx) => {
+              const activeLink = o.downloadUrl || o.viewUrl || o.visitFolderUrl || v.visitFolderUrl || "";
+              return `
+                <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
+                  <div class="min-w-0">
+                    <span class="font-extrabold text-teal-800">[${o.category}]</span>
+                    <span class="font-bold text-slate-800">${o.fileName}</span>
+                    ${activeLink ? `<a href="${activeLink}" target="_blank" rel="noopener" class="block text-emerald-700 font-bold underline mt-0.5 break-all">${o.downloadUrl ? "رابط التحميل المباشر" : "فتح ملفات الزيارة على Drive"}</a>` : ""}
+                    ${o.note ? `<span class="text-slate-500 block mt-0.5">ملاحظة: ${o.note}</span>` : ""}
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg">${activeLink ? "جاهز برابط" : "مرفق"}</span>
+                    <button
+                      type="button"
+                      data-remove-order-visit="${v.visitId}"
+                      data-remove-order-index="${idx}"
+                      title="حذف الأمر الطبي"
+                      class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold cursor-pointer"
+                    >✕</button>
+                  </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg">${o.downloadUrl ? "جاهز برابط" : "مرفق"}</span>
-                  <button
-                    type="button"
-                    data-remove-order-visit="${v.visitId}"
-                    data-remove-order-index="${idx}"
-                    title="حذف الأمر الطبي"
-                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold cursor-pointer"
-                  >✕</button>
-                </div>
-              </div>
-            `).join("")
+              `;
+            }).join("")
           : `<p class="text-xs text-slate-400">لم تُضاف أوامر طبية لهذه الزيارة بعد. يمكنك إضافة تحاليل أو روشتة أو أشعة تحت بعضها.</p>`;
 
         const statusBadgeClass =
@@ -1826,6 +1851,7 @@ function jsonResponse(obj) {
               fileName: cleanName,
               downloadUrl: "",
               viewUrl: "",
+              visitFolderUrl: visit.visitFolderUrl || "",
               addedAt: new Date().toLocaleString("ar-EG")
             };
 
@@ -1844,16 +1870,24 @@ function jsonResponse(obj) {
               }]
             });
 
-            if (gasResp && Array.isArray(gasResp.uploadedItems) && gasResp.uploadedItems.length) {
-              const firstItem = gasResp.uploadedItems[0];
-              orderEntry.downloadUrl = firstItem.downloadUrl || "";
-              orderEntry.viewUrl = firstItem.viewUrl || "";
-              await postToGas({
-                action: "doctorOrder",
-                patient: { patientId: visit.patientId, fullName: visit.patientName },
-                visit: { visitId: visit.visitId, doctorOrders: visit.doctorOrders },
-                orderFiles: []
-              });
+            if (gasResp) {
+              if (gasResp.visitFolderUrl) {
+                visit.visitFolderUrl = gasResp.visitFolderUrl;
+                orderEntry.visitFolderUrl = gasResp.visitFolderUrl;
+              }
+              if (Array.isArray(gasResp.uploadedItems) && gasResp.uploadedItems.length) {
+                const firstItem = gasResp.uploadedItems[0];
+                orderEntry.downloadUrl = firstItem.downloadUrl || "";
+                orderEntry.viewUrl = firstItem.viewUrl || "";
+              }
+              if (orderEntry.downloadUrl || orderEntry.visitFolderUrl) {
+                await postToGas({
+                  action: "doctorOrder",
+                  patient: { patientId: visit.patientId, fullName: visit.patientName },
+                  visit: { visitId: visit.visitId, doctorOrders: visit.doctorOrders },
+                  orderFiles: []
+                });
+              }
             }
 
             saveState();
@@ -1880,14 +1914,16 @@ function jsonResponse(obj) {
           }
           const ordersList = (visit.doctorOrders || [])
             .map((o, i) => {
-              const linkPart = o.downloadUrl ? `\n   رابط التحميل: ${o.downloadUrl}` : "";
+              const linkUrl = o.downloadUrl || o.viewUrl || o.visitFolderUrl || visit.visitFolderUrl || "";
+              const linkPart = linkUrl ? `\n   رابط التحميل: ${linkUrl}` : "";
               const notePart = o.note ? `\n   ملاحظة: ${o.note}` : "";
               return `${i + 1}. [${o.category}] ${o.fileName}${notePart}${linkPart}`;
             })
             .join("\n\n");
 
+          const folderLine = visit.visitFolderUrl ? `\n\nمجلد ملفات الزيارة بالكامل:\n${visit.visitFolderUrl}` : "";
           const msg = encodeURIComponent(
-            `مرحباً ${visit.patientName} (ملف رقم: ${visit.patientId} | زيارة: ${visit.visitId})\nتفاصيل الأوامر الطبية من عيادة د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس) لزيارة (${visit.slot}):\n\n${ordersList || "لا توجد مرفقات إضافية."}`
+            `مرحباً ${visit.patientName} (ملف رقم: ${visit.patientId} | زيارة: ${visit.visitId})\nتفاصيل الأوامر الطبية من عيادة د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس) لزيارة (${visit.slot}):\n\n${ordersList || "لا توجد مرفقات إضافية."}${folderLine}`
           );
           window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank", "noopener");
         });
