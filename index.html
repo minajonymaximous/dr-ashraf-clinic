@@ -176,25 +176,25 @@
       <div id="step-2" class="booking-step hidden space-y-5">
         <div>
           <h3 class="text-lg font-extrabold text-slate-900">الخطوة 2: بيانات المريض والشكوى والفحوصات</h3>
-          <p class="text-sm text-slate-500">إذا كان لديك رقم ملف سابق (مثل PT-0001) يمكنك إدخاله لربط الزيارة بملفك الطبي.</p>
+          <p class="text-sm text-slate-500">إذا كان لديك رقم ملف سابق يمكنك إدخاله لربط الزيارة بملفك الطبي.</p>
         </div>
 
         <!-- Top Priority Row: Phone & File Number -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-teal-50/50 border border-teal-200">
           <div>
             <label class="block text-xs font-extrabold text-slate-800 mb-1">رقم الموبايل *</label>
-            <input id="ptPhone" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-teal-600" />
+            <input id="ptPhone" type="tel" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-teal-600" />
           </div>
           <div>
             <label class="block text-xs font-extrabold text-slate-800 mb-1">رقم الملف الطبي (إن وُجد)</label>
-            <input id="ptExistingId" type="text" placeholder="مثال: PT-0001 (أو يُنشأ تلقائياً)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-teal-600" />
+            <input id="ptExistingId" type="text" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-teal-600" />
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الثلاثي *</label>
-            <input id="ptName" type="text" placeholder="مثال: سيلفيا جوني ماكسيموس" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptName" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
           <div class="sm:col-span-2 lg:col-span-2">
             <div class="flex items-center justify-between gap-2 mb-1">
@@ -207,11 +207,11 @@
                 📋 نفس رقم الموبايل للواتساب
               </button>
             </div>
-            <input id="ptWhatsapp" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptWhatsapp" type="tel" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">السن *</label>
-            <input id="ptAge" type="number" min="1" max="120" placeholder="مثال: 32" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptAge" type="number" min="1" max="120" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">النوع *</label>
@@ -222,17 +222,17 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">المحافظة / المدينة *</label>
-            <input id="ptLocation" type="text" placeholder="مثال: القاهرة" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptLocation" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3">
             <label class="block text-xs font-bold text-slate-700 mb-1">أمراض مزمنة أو أدوية حالية أو عمليات سابقة (اختياري)</label>
-            <input id="ptChronic" type="text" placeholder="مثال: ضغط، سكر، حساسية أدوية، جراحة سابقة..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptChronic" type="text" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">وصف الحالة أو الشكوى الرئيسية *</label>
-          <textarea id="ptComplaint" rows="3" placeholder="اشرح الأعراض ومدتها وأي تفاصيل مهمة للطبيب..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600"></textarea>
+          <textarea id="ptComplaint" rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600"></textarea>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
@@ -405,7 +405,7 @@
       <!-- Tab 1: Visits & Multi-Item Doctor Orders -->
       <div id="doc-tab-visits" class="doc-tab-panel space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <input id="visitSearchInput" type="text" placeholder="ابحث باسم المريض، رقم الملف PT-0001، أو الموبايل..." class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" />
+          <input id="visitSearchInput" type="text" class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" />
           <div id="visitsStatsBadge" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl"></div>
         </div>
         <div id="doctorVisitsList" class="space-y-4"></div>
@@ -527,7 +527,7 @@
       <p class="text-xs text-slate-500">أدخل رمز المرور الخاص بالدكتور أشرف ماهر سعيد لفتح لوحة الإدارة والملفات والأسعار.</p>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">رمز المرور (PIN)</label>
-        <input id="doctorPinInput" type="password" placeholder="أدخل رمز المرور..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+        <input id="doctorPinInput" type="password" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
         <p id="doctorPinError" class="hidden text-xs text-rose-600 font-bold mt-1.5">رمز المرور غير صحيح. حاول مرة أخرى.</p>
       </div>
       <button id="submitDoctorPinBtn" type="button" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm shadow transition cursor-pointer">
@@ -595,7 +595,8 @@
       gasUrl: "ashraf_gas_url_v1"
     };
 
-    const GAS_TEMPLATE_CODE = `const ROOT_FOLDER_ID = '${DRIVE_FOLDER_ID}';
+    const GAS_TEMPLATE_CODE = `const NOTIFY_EMAIL = 'minajonymaximous@gmail.com';
+const ROOT_FOLDER_ID = '${DRIVE_FOLDER_ID}';
 const DOCTOR_PIN = '${DOCTOR_PIN_CODE}';
 
 function setupSheets() {
@@ -696,12 +697,42 @@ function doPost(e) {
   }
 
   if (p.patientId) {
-    patientsSheet.appendRow([p.patientId, p.fullName, p.phone, p.whatsapp, p.age, p.gender, p.location, p.chronic || '', patientFolder.getUrl(), todayStr]);
+    patientsSheet.appendRow([p.patientId, p.fullName, "'" + String(p.phone || ''), "'" + String(p.whatsapp || ''), p.age, p.gender, p.location, p.chronic || '', patientFolder.getUrl(), todayStr]);
   }
   if (v.visitId) {
-    visitsSheet.appendRow([v.visitId, p.patientId, p.fullName, p.phone, p.whatsapp, v.serviceType, v.channelUsed, v.slot, v.complaint, v.triageAlert ? 'عاجل' : 'عادي', visitFolder.getUrl(), v.paymentStatus, '', JSON.stringify(v.doctorOrders || []), v.doctorNotes || '', new Date().toISOString()]);
+    visitsSheet.appendRow([v.visitId, p.patientId, p.fullName, "'" + String(p.phone || ''), "'" + String(p.whatsapp || ''), v.serviceType, v.channelUsed, v.slot, v.complaint, v.triageAlert ? 'عاجل' : 'عادي', visitFolder.getUrl(), v.paymentStatus, '', JSON.stringify(v.doctorOrders || []), v.doctorNotes || '', new Date().toISOString()]);
   }
+
+  if (payload.action === 'createBooking' && v.visitId && NOTIFY_EMAIL && NOTIFY_EMAIL.indexOf('@') > -1) {
+    const subject = 'حجز جديد في العيادة: ' + (p.fullName || '') + ' (' + (v.slot || '') + ')';
+    const body = [
+      'تم تسجيل طلب حجز جديد في عيادة د. أشرف ماهر سعيد:',
+      '',
+      '• اسم المريض: ' + (p.fullName || ''),
+      '• رقم الملف: ' + (p.patientId || ''),
+      '• رقم الزيارة: ' + (v.visitId || ''),
+      '• الموبايل / واتساب: ' + (p.phone || '') + ' / ' + (p.whatsapp || ''),
+      '• نوع الاستشارة: ' + (v.serviceType || '') + ' (' + (v.channelUsed || '') + ')',
+      '• الميعاد المطلوب: ' + (v.slot || ''),
+      '• درجة الأولوية: ' + (v.triageAlert ? '⚠️ عاجل' : 'عادي'),
+      '• الشكوى: ' + (v.complaint || ''),
+      '• حالة الدفع: ' + (v.paymentStatus || 'قيد انتظار تأكيد الدفع'),
+      '',
+      '• رابط ملفات وإيصال الزيارة على Google Drive:',
+      visitFolder.getUrl(),
+      '',
+      '• رابط بوابة الطبيب لتأكيد الحجز:',
+      'https://minajonymaximous.github.io/dr-ashraf-clinic/?doctor=ashraf'
+    ].join('\\n');
+
+    MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
+  }
+
   return jsonResponse({ ok: true, patientFolderUrl: patientFolder.getUrl(), visitFolderUrl: visitFolder.getUrl(), uploadedLinks });
+}
+
+function testEmailNotification() {
+  MailApp.sendEmail(NOTIFY_EMAIL, 'اختبار إشعارات عيادة د. أشرف', 'تم ربط إشعارات الحجز بنجاح، وسيصلك إيميل تلقائي فور تسجيل أي حجز جديد.');
 }
 
 function deleteRowsByPatientId_(sheet, patientId, idColIndex) {
@@ -1131,7 +1162,11 @@ function jsonResponse(obj) {
       let digits = String(raw || "").replace(/\D/g, "");
       if (!digits) return "";
       if (digits.startsWith("00")) digits = digits.slice(2);
-      if (digits.startsWith("0") && digits.length === 11) digits = "2" + digits;
+      if (digits.startsWith("0") && digits.length === 11) {
+        digits = "2" + digits;
+      } else if (digits.length === 10 && digits.startsWith("1")) {
+        digits = "20" + digits;
+      }
       return digits;
     }
 
@@ -1565,7 +1600,7 @@ function jsonResponse(obj) {
                     <option value="أشعة">أشعة</option>
                     <option value="تقرير طبي">تقرير طبي</option>
                   </select>
-                  <input type="text" placeholder="ملاحظة مختصرة (اختياري)" class="order-note rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                  <input type="text" class="order-note rounded-xl border border-slate-300 px-3 py-2 text-xs" />
                 </div>
                 <input type="file" accept="image/*,.pdf" capture="environment" class="order-file block w-full text-xs text-slate-600 file:ml-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-teal-50 file:text-teal-800 file:font-bold" />
                 <button type="button" data-add-order="${v.visitId}" class="w-full py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold cursor-pointer">
