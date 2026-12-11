@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عيادة د. أشرف ماهر سعيد — استشارات طبية وجراحية أونلاين</title>
+  <title>عيادة د. أشرف ماهر سعيد — أستاذ الجراحة العامة جامعة عين شمس</title>
   <meta name="theme-color" content="#0f766e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -51,14 +51,14 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">عيادة د. أشرف ماهر سعيد</h1>
-          <p class="text-xs text-slate-500">حجز استشارات طبية وجراحية وتنظيم الفحوصات والمتابعات أونلاين</p>
+          <p class="text-xs text-slate-500">أستاذ الجراحة العامة جامعة عين شمس — استشارات طبية وجراحية أونلاين</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <span id="backendStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
-          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span>متصل بـ Google Apps Script</span>
+        <span id="backendStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>متصل بـ Google Sheets &amp; Drive</span>
         </span>
 
         <button
@@ -84,7 +84,7 @@
         <img
           id="doctorHeroPortrait"
           src="dr-ashraf.jpg"
-          alt="دكتور أشرف ماهر سعيد"
+          alt="دكتور أشرف ماهر سعيد — أستاذ الجراحة العامة جامعة عين شمس"
           class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-4 border-teal-50 shadow-md"
           onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><rect width='160' height='160' rx='28' fill='#0f766e'/><circle cx='80' cy='58' r='26' fill='#ccfbf1'/><path d='M32 138c0-26 21-44 48-44s48 18 48 44' fill='#ccfbf1'/><text x='80' y='152' text-anchor='middle' fill='#ffffff' font-family='Cairo,sans-serif' font-size='13' font-weight='bold'>د. أشرف ماهر</text></svg>`)"
         />
@@ -96,11 +96,11 @@
       <div class="flex-1 text-center md:text-right space-y-2">
         <div class="inline-flex items-center gap-2 bg-teal-50 text-teal-800 border border-teal-200 px-3 py-1 rounded-full text-xs font-bold">
           <span>🩺</span>
-          <span>استشارات طبية وجراحية عن بُعد ومراجعة التحاليل والأشعة</span>
+          <span>أستاذ الجراحة العامة — جامعة عين شمس</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">دكتور أشرف ماهر سعيد</h2>
         <p class="text-sm sm:text-base text-slate-600 max-w-2xl">
-          احجز جلستك بسهولة في 4 خطوات واضحة: اختر نوع الخدمة، سجّل بياناتك وارفع فحوصاتك، حدد الميعاد المناسب، وأكّد الحجز بإرفاق إيصال الدفع للحصول على تأكيد فوري عبر واتساب.
+          أستاذ الجراحة العامة بكلية الطب جامعة عين شمس؛ استشارات جراحية وطبية متخصصة عن بُعد، ومراجعة دقيقة للتحاليل والأشعة والتقارير الجراحية وتنظيم المتابعات.
         </p>
         <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2 text-xs text-slate-600">
           <span class="bg-slate-100 px-3 py-1.5 rounded-lg font-semibold">✅ ملف طبي موحد لكل مريض</span>
@@ -141,6 +141,30 @@
 
         <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
 
+        <!-- Follow-up Channel Selector (Google Meet vs Voice Call) -->
+        <div id="followupChannelBox" class="hidden p-4 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-teal-950">اختر وسيلة المتابعة المطلوبة</h4>
+            <p class="text-xs text-slate-600">سيتم تسجيل اختيارك في ملف الزيارة وجدول الحجوزات.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              data-followup-channel="Google Meet"
+              class="followup-channel-btn py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              🎥 جوجل ميت (Google Meet)
+            </button>
+            <button
+              type="button"
+              data-followup-channel="مكالمة صوتية"
+              class="followup-channel-btn py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer"
+            >
+              📞 مكالمة صوتية
+            </button>
+          </div>
+        </div>
+
         <div class="flex justify-end pt-2">
           <button type="button" id="toStep2Btn" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow transition cursor-pointer">
             التالي: بيانات المريض ←
@@ -155,22 +179,39 @@
           <p class="text-sm text-slate-500">إذا كان لديك رقم ملف سابق (مثل PT-0001) يمكنك إدخاله لربط الزيارة بملفك الطبي.</p>
         </div>
 
+        <!-- Top Priority Row: Phone & File Number -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-teal-50/50 border border-teal-200">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-1">رقم الموبايل *</label>
+            <input id="ptPhone" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-800 mb-1">رقم الملف الطبي (إن وُجد)</label>
+            <input id="ptExistingId" type="text" placeholder="مثال: PT-0001 (أو يُنشأ تلقائياً)" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-teal-600" />
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الثلاثي *</label>
-            <input id="ptName" type="text" placeholder="مثال: أحمد محمود حسن" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptName" type="text" placeholder="مثال: سيلفيا جوني ماكسيموس" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الموبايل *</label>
-            <input id="ptPhone" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الواتساب (للتأكيد والروشتة) *</label>
+          <div class="sm:col-span-2 lg:col-span-2">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="block text-xs font-bold text-slate-700">رقم الواتساب (للتأكيد والروشتة) *</label>
+              <button
+                type="button"
+                id="copyPhoneToWhatsappBtn"
+                class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition cursor-pointer"
+              >
+                📋 نفس رقم الموبايل للواتساب
+              </button>
+            </div>
             <input id="ptWhatsapp" type="tel" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">السن *</label>
-            <input id="ptAge" type="number" min="1" max="120" placeholder="مثال: 35" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+            <input id="ptAge" type="number" min="1" max="120" placeholder="مثال: 32" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">النوع *</label>
@@ -183,13 +224,9 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">المحافظة / المدينة *</label>
             <input id="ptLocation" type="text" placeholder="مثال: القاهرة" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">رقم ملف سابق (اختياري)</label>
-            <input id="ptExistingId" type="text" placeholder="مثال: PT-0001" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-bold text-slate-700 mb-1">أمراض مزمنة أو أدوية حالية (اختياري)</label>
-            <input id="ptChronic" type="text" placeholder="مثال: ضغط، سكر، حساسية من بنسلين..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-xs font-bold text-slate-700 mb-1">أمراض مزمنة أو أدوية حالية أو عمليات سابقة (اختياري)</label>
+            <input id="ptChronic" type="text" placeholder="مثال: ضغط، سكر، حساسية أدوية، جراحة سابقة..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-teal-600" />
           </div>
         </div>
 
@@ -226,20 +263,27 @@
         </div>
       </div>
 
-      <!-- STEP 3: Slot Selection -->
+      <!-- STEP 3: Calendar Date & Slot Selection -->
       <div id="step-3" class="booking-step hidden space-y-5">
-        <div>
-          <h3 class="text-lg font-extrabold text-slate-900">الخطوة 3: اختر اليوم والميعاد المتاح</h3>
-          <p class="text-sm text-slate-500">المواعيد المحجوزة تظهر بلون مختلف ولا يمكن تكرارها.</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">الخطوة 3: اختر التاريخ والميعاد المتاح</h3>
+            <p class="text-sm text-slate-500">اختر اليوم من الكالندر لعرض الساعات المفتوحة وغير المحجوزة.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="patientCalendarDate" class="text-xs font-bold text-slate-700">التاريخ:</label>
+            <input id="patientCalendarDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white focus:outline-none focus:border-teal-600" />
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-3 text-xs font-semibold">
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">متاح</span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-700 text-white">مختار</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">مغلق من الطبيب</span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-500 line-through">محجوز</span>
         </div>
 
-        <div id="slotsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        <div id="slotsContainer" class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3"></div>
 
         <div class="flex items-center justify-between pt-2">
           <button type="button" id="backToStep2Btn" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
@@ -292,7 +336,7 @@
           <button type="button" id="backToStep3Btn" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
             → السابق
           </button>
-          <button type="button" id="submitBookingBtn" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+          <button type="button" id="submitBookingBtn" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-md transition cursor-pointer">
             تأكيد وإرسال طلب الحجز ✓
           </button>
         </div>
@@ -323,7 +367,7 @@
     <section id="doctorPortalSection" class="hidden glass-card rounded-3xl p-5 sm:p-7 border-2 border-teal-600/30 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
         <div>
-          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 mb-1">لوحة إدارة العيادة — د. أشرف ماهر سعيد</span>
+          <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 mb-1">لوحة إدارة العيادة — د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس)</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">بوابة الطبيب والملفات الطبية والأسعار</h2>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -331,7 +375,7 @@
             📲 تثبيت التطبيق على الموبايل
           </button>
           <button type="button" id="refreshDoctorDataBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
-            🔄 تحديث البيانات
+            🔄 مزامنة من Google Sheet
           </button>
           <button type="button" id="lockDoctorPortalBtn" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition cursor-pointer">
             🔒 إغلاق اللوحة
@@ -343,6 +387,9 @@
       <div class="flex flex-wrap gap-2">
         <button type="button" data-doc-tab="visits" class="doc-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white cursor-pointer">
           📋 الحجوزات والأوامر الطبية
+        </button>
+        <button type="button" data-doc-tab="schedule" class="doc-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+          📅 جدول المواعيد والتواريخ
         </button>
         <button type="button" data-doc-tab="patients" class="doc-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
           🗂️ سجل المرضى (Patient_ID)
@@ -364,12 +411,50 @@
         <div id="doctorVisitsList" class="space-y-4"></div>
       </div>
 
-      <!-- Tab 2: Patients Directory -->
+      <!-- Tab 2: Calendar Date & Slot Management -->
+      <div id="doc-tab-schedule" class="doc-tab-panel hidden space-y-5">
+        <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-base">التحكم في التواريخ والساعات المتاحة للمرضى</h3>
+              <p class="text-xs text-slate-600">اختر التاريخ، واضغط على أي ساعة لفتحها أو إغلاقها، أو أغلق/افتح اليوم بالكامل.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="doctorCalendarDate" class="text-xs font-bold text-slate-700">اختر التاريخ:</label>
+              <input id="doctorCalendarDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="openFullDayBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+              ✓ فتح اليوم بالكامل
+            </button>
+            <button type="button" id="closeFullDayBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
+              ✕ إغلاق اليوم بالكامل (مشغول / عمليات)
+            </button>
+          </div>
+
+          <div id="doctorDaySlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-sm font-extrabold text-slate-800">التواريخ المخصصة التي تم تعديلها</h4>
+          <div id="customDatesSummary" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" id="saveScheduleBtn" class="px-6 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm shadow transition cursor-pointer">
+            💾 حفظ جدول المواعيد وتحديث صفحة الحجز
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Patients Directory -->
       <div id="doc-tab-patients" class="doc-tab-panel hidden space-y-4">
         <div id="doctorPatientsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- Tab 3: Live Pricing & Payment Settings -->
+      <!-- Tab 4: Live Pricing & Payment Settings -->
       <div id="doc-tab-pricing" class="doc-tab-panel hidden space-y-5">
         <div class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-4">
           <h3 class="font-extrabold text-slate-900 text-base">تعديل أسعار الخدمات (تظهر فوراً للمرضى)</h3>
@@ -419,7 +504,7 @@
         </div>
       </div>
 
-      <!-- Tab 4: Google Apps Script Code Helper -->
+      <!-- Tab 5: Google Apps Script Code Helper -->
       <div id="doc-tab-script" class="doc-tab-panel hidden space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">كود Google Apps Script الجاهز (Folder ID: 1pwdKDpddMuG6_P9AN-IVnJLSD3FvQhvc)</h3>
@@ -460,7 +545,7 @@
         const manifestObj = {
           name: "عيادة د. أشرف ماهر سعيد",
           short_name: "عيادة د. أشرف",
-          description: "الاستشارات الطبية والجراحية أونلاين - دكتور أشرف ماهر سعيد",
+          description: "أستاذ الجراحة العامة جامعة عين شمس — استشارات طبية وجراحية أونلاين",
           start_url: "./index.html",
           scope: "./",
           display: "standalone",
@@ -502,6 +587,7 @@
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzt0tV9YAPx95xbSo6DJw9SUZrrnkwm63MfxBq8pM4MDHGteVp78_Nak1h3X3tSASA7ew/exec";
     const DOCTOR_PIN_CODE = "ashraf2026";
     const DRIVE_FOLDER_ID = "1pwdKDpddMuG6_P9AN-IVnJLSD3FvQhvc";
+    const DEFAULT_DAY_TIMES = ["05:00 م", "06:00 م", "07:00 م", "08:00 م", "09:00 م"];
 
     const STORAGE_KEYS = {
       state: "ashraf_clinic_state_v1",
@@ -517,7 +603,8 @@ function setupSheets() {
   const schemas = {
     'Patients': ['Patient_ID', 'Full_Name', 'Phone', 'WhatsApp', 'Age', 'Gender', 'Location', 'Chronic_History', 'Drive_Folder_URL', 'Last_Visit'],
     'Visits': ['Visit_ID', 'Patient_ID', 'Patient_Name', 'Phone', 'WhatsApp', 'Service_Type', 'Channel_Used', 'Slot', 'Complaint', 'Triage_Alert', 'Patient_Files_URL', 'Payment_Status', 'Payment_Proof_URL', 'Doctor_Orders_JSON', 'Doctor_Notes', 'Created_At'],
-    'Settings': ['Key', 'Value']
+    'Settings': ['Key', 'Value'],
+    'Schedule_Slots': ['Date', 'Time', 'Status', 'Visit_ID']
   };
   Object.keys(schemas).forEach(name => {
     let sheet = ss.getSheetByName(name);
@@ -540,7 +627,12 @@ function doGet(e) {
     for (let i = 1; i < visitsData.length; i++) {
       if (visitsData[i][7] && visitsData[i][11] !== 'ملغي') bookedSlots.push(visitsData[i][7]);
     }
-    return jsonResponse({ ok: true, bookedSlots, settings: getSettingsMap(ss) });
+    return jsonResponse({
+      ok: true,
+      bookedSlots,
+      settings: getSettingsMap(ss),
+      scheduleSlots: sheetToObjects(ss.getSheetByName('Schedule_Slots'))
+    });
   }
   if (action === 'doctorData') {
     if (e.parameter.pin !== DOCTOR_PIN) return jsonResponse({ ok: false, error: 'Unauthorized' });
@@ -548,7 +640,8 @@ function doGet(e) {
       ok: true,
       patients: sheetToObjects(ss.getSheetByName('Patients')),
       visits: sheetToObjects(ss.getSheetByName('Visits')),
-      settings: getSettingsMap(ss)
+      settings: getSettingsMap(ss),
+      scheduleSlots: sheetToObjects(ss.getSheetByName('Schedule_Slots'))
     });
   }
   return jsonResponse({ ok: false, error: 'Unknown action' });
@@ -558,6 +651,28 @@ function doPost(e) {
   setupSheets();
   const payload = JSON.parse(e.postData.contents);
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  if (payload.action === 'deletePatient') {
+    const targetPatientId = String(payload.patientId || '').trim();
+    if (!targetPatientId) return jsonResponse({ ok: false, error: 'Missing patientId' });
+
+    deleteRowsByPatientId_(ss.getSheetByName('Patients'), targetPatientId, 0);
+    deleteRowsByPatientId_(ss.getSheetByName('Visits'), targetPatientId, 1);
+
+    return jsonResponse({ ok: true, deletedPatientId: targetPatientId });
+  }
+
+  if (payload.action === 'saveSchedule') {
+    const sheet = ss.getSheetByName('Schedule_Slots');
+    const lastRow = sheet.getLastRow();
+    if (lastRow > 1) sheet.getRange(2, 1, lastRow - 1, 4).clearContent();
+    const slots = Array.isArray(payload.scheduleSlots) ? payload.scheduleSlots : [];
+    slots.forEach(s => {
+      sheet.appendRow([s.date || '', s.time || '', s.status || 'Open', s.visitId || '']);
+    });
+    return jsonResponse({ ok: true, count: slots.length });
+  }
+
   const rootFolder = DriveApp.getFolderById(ROOT_FOLDER_ID);
   const p = payload.patient || {};
   const v = payload.visit || {};
@@ -587,6 +702,18 @@ function doPost(e) {
     visitsSheet.appendRow([v.visitId, p.patientId, p.fullName, p.phone, p.whatsapp, v.serviceType, v.channelUsed, v.slot, v.complaint, v.triageAlert ? 'عاجل' : 'عادي', visitFolder.getUrl(), v.paymentStatus, '', JSON.stringify(v.doctorOrders || []), v.doctorNotes || '', new Date().toISOString()]);
   }
   return jsonResponse({ ok: true, patientFolderUrl: patientFolder.getUrl(), visitFolderUrl: visitFolder.getUrl(), uploadedLinks });
+}
+
+function deleteRowsByPatientId_(sheet, patientId, idColIndex) {
+  if (!sheet) return;
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return;
+  const data = sheet.getRange(2, 1, lastRow - 1, sheet.getLastColumn()).getValues();
+  for (let i = data.length - 1; i >= 0; i--) {
+    if (String(data[i][idColIndex] || '').trim() === patientId) {
+      sheet.deleteRow(i + 2);
+    }
+  }
 }
 
 function getOrCreateFolder_(parent, name) {
@@ -625,10 +752,19 @@ function jsonResponse(obj) {
         wallet: "01000000000",
         bankNotes: "يرجى كتابة اسم المريض في ملاحظات التحويل إن أمكن."
       },
-      bookedSlots: ["السبت - 05:00 م"],
+      bookedSlots: [],
+      scheduleSlots: [],
       patients: [],
       visits: []
     };
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
 
     function loadState() {
       try {
@@ -646,7 +782,8 @@ function jsonResponse(obj) {
             wallet: parsed?.settings?.wallet ?? DEFAULT_STATE.settings.wallet,
             bankNotes: parsed?.settings?.bankNotes ?? DEFAULT_STATE.settings.bankNotes
           },
-          bookedSlots: Array.isArray(parsed?.bookedSlots) ? parsed.bookedSlots : [...DEFAULT_STATE.bookedSlots],
+          bookedSlots: Array.isArray(parsed?.bookedSlots) ? parsed.bookedSlots : [],
+          scheduleSlots: Array.isArray(parsed?.scheduleSlots) ? parsed.scheduleSlots : [],
           patients: Array.isArray(parsed?.patients) ? parsed.patients : [],
           visits: Array.isArray(parsed?.visits) ? parsed.visits : []
         };
@@ -658,10 +795,12 @@ function jsonResponse(obj) {
     let appState = loadState();
     let currentStep = 1;
     let selectedServiceKey = "video";
+    let selectedFollowupChannel = "Google Meet";
     let selectedSlot = "";
     let patientFilesData = [];
     let paymentProofData = null;
     let deferredInstallPrompt = null;
+    let isSubmittingBooking = false;
 
     function getGasUrl() {
       return (localStorage.getItem(STORAGE_KEYS.gasUrl) || DEFAULT_GAS_URL).trim();
@@ -688,7 +827,7 @@ function jsonResponse(obj) {
           channel: "فيديو مباشر",
           duration: "20 - 25 دقيقة",
           price: Number(p.video) || 350,
-          desc: "مكالمة فيديو مباشرة لتقييم الحالة والشكوى ومناقشة الفحوصات والخطة العلاجية."
+          desc: "مكالمة فيديو مباشرة لتقييم الحالة الجراحية أو الطبية ومناقشة الفحوصات والخطة العلاجية."
         },
         {
           key: "voice",
@@ -696,21 +835,40 @@ function jsonResponse(obj) {
           channel: "صوتي + مراجعة فحوصات",
           duration: "15 - 20 دقيقة",
           price: Number(p.voice) || 250,
-          desc: "مراجعة دقيقة للتحاليل والأشعة والتقارير الطبية مع استشارة صوتية واضحة."
+          desc: "مراجعة دقيقة للتحاليل والأشعة والتقارير الجراحية مع استشارة صوتية واضحة."
         },
         {
           key: "followup",
           title: "متابعة حالة",
-          channel: "متابعة علاجية",
+          channel: selectedFollowupChannel,
           duration: "10 - 15 دقيقة",
           price: Number(p.followup) || 150,
-          desc: "مخصصة للمرضى السابقين لمتابعة الاستجابة للعلاج أو تعديل الجرعات والفحوصات."
+          desc: "مخصصة للمرضى السابقين لمتابعة الاستجابة للعلاج أو ما بعد التدخلات والفحوصات (جوجل ميت أو مكالمة صوتية)."
         }
       ];
     }
 
     function getSelectedService() {
       return getServicesList().find(s => s.key === selectedServiceKey) || getServicesList()[0];
+    }
+
+    function renderFollowupChannelBox() {
+      const box = document.getElementById("followupChannelBox");
+      if (selectedServiceKey === "followup") {
+        box.classList.remove("hidden");
+      } else {
+        box.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".followup-channel-btn").forEach(btn => {
+        const ch = btn.getAttribute("data-followup-channel");
+        const active = ch === selectedFollowupChannel;
+        btn.className = `followup-channel-btn py-2.5 px-4 rounded-xl border text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+          active
+            ? "bg-teal-700 text-white border-teal-700 shadow-sm"
+            : "bg-white text-slate-700 border-slate-300 hover:border-teal-400"
+        }`;
+      });
     }
 
     function renderServices() {
@@ -745,56 +903,144 @@ function jsonResponse(obj) {
         card.addEventListener("click", () => {
           selectedServiceKey = card.getAttribute("data-service-key");
           renderServices();
+          renderFollowupChannelBox();
           renderSummaryBox();
         });
       });
+
+      renderFollowupChannelBox();
     }
 
-    function getScheduleDays() {
-      return [
-        { day: "السبت", times: ["05:00 م", "06:00 م", "07:00 م", "08:00 م"] },
-        { day: "الإثنين", times: ["05:00 م", "06:00 م", "07:00 م", "08:00 م"] },
-        { day: "الأربعاء", times: ["05:00 م", "06:00 م", "07:00 م", "08:00 م"] }
-      ];
+    function getSlotStatusForDateTime(dateStr, timeStr) {
+      const slotKey = `${dateStr} | ${timeStr}`;
+      if (appState.bookedSlots.includes(slotKey)) return "Booked";
+      const custom = appState.scheduleSlots.find(s => s.date === dateStr && s.time === timeStr);
+      if (custom && custom.status === "Blocked") return "Blocked";
+      return "Open";
+    }
+
+    function setSlotStatusForDateTime(dateStr, timeStr, status) {
+      const idx = appState.scheduleSlots.findIndex(s => s.date === dateStr && s.time === timeStr);
+      if (idx >= 0) {
+        appState.scheduleSlots[idx].status = status;
+      } else {
+        appState.scheduleSlots.push({ date: dateStr, time: timeStr, status, visitId: "" });
+      }
     }
 
     function renderSlots() {
       const container = document.getElementById("slotsContainer");
-      const days = getScheduleDays();
-      container.innerHTML = days.map(d => {
-        const buttonsHtml = d.times.map(t => {
-          const slotLabel = `${d.day} - ${t}`;
-          const isBooked = appState.bookedSlots.includes(slotLabel);
-          const isSelected = selectedSlot === slotLabel;
-          if (isBooked) {
-            return `<button type="button" disabled class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-slate-200 text-slate-400 line-through cursor-not-allowed">${t} (محجوز)</button>`;
-          }
-          return `
-            <button
-              type="button"
-              data-slot="${slotLabel}"
-              class="slot-btn w-full py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                isSelected
-                  ? "bg-teal-700 text-white border-teal-700 shadow-sm"
-                  : "bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 border-emerald-200"
-              }"
-            >${t}</button>
-          `;
-        }).join("");
+      const dateInput = document.getElementById("patientCalendarDate");
+      if (!dateInput.value) dateInput.value = getTodayISO();
+      const dateStr = dateInput.value;
 
+      const timeButtons = DEFAULT_DAY_TIMES.map(t => {
+        const slotLabel = `${dateStr} | ${t}`;
+        const status = getSlotStatusForDateTime(dateStr, t);
+        const isSelected = selectedSlot === slotLabel;
+
+        if (status === "Booked") {
+          return `<button type="button" disabled class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-200 text-slate-400 line-through cursor-not-allowed">${t} (محجوز)</button>`;
+        }
+        if (status === "Blocked") {
+          return `<button type="button" disabled class="py-2.5 px-3 rounded-xl text-xs font-bold bg-rose-50 text-rose-400 border border-rose-200 cursor-not-allowed">${t} (مغلق)</button>`;
+        }
         return `
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-            <h4 class="font-extrabold text-slate-800 text-sm text-center">${d.day}</h4>
-            <div class="grid grid-cols-2 gap-2">${buttonsHtml}</div>
-          </div>
+          <button
+            type="button"
+            data-slot="${slotLabel}"
+            class="slot-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              isSelected
+                ? "bg-teal-700 text-white border-teal-700 shadow-sm"
+                : "bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 border-emerald-200"
+            }"
+          >${t}</button>
         `;
       }).join("");
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <span class="text-xs sm:text-sm font-extrabold text-slate-800">المواعيد المتاحة ليوم: ${dateStr}</span>
+          <span class="text-xs text-slate-500">اختر ساعة واحدة</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">${timeButtons}</div>
+      `;
 
       container.querySelectorAll(".slot-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           selectedSlot = btn.getAttribute("data-slot");
           renderSlots();
           renderSummaryBox();
+        });
+      });
+    }
+
+    function renderDoctorScheduleTab() {
+      const dateInput = document.getElementById("doctorCalendarDate");
+      if (!dateInput.value) dateInput.value = getTodayISO();
+      const dateStr = dateInput.value;
+
+      const grid = document.getElementById("doctorDaySlotsGrid");
+      grid.innerHTML = DEFAULT_DAY_TIMES.map(t => {
+        const status = getSlotStatusForDateTime(dateStr, t);
+        const isBooked = status === "Booked";
+        const isBlocked = status === "Blocked";
+
+        const cls = isBooked
+          ? "bg-slate-200 text-slate-500 border-slate-300 cursor-not-allowed"
+          : isBlocked
+            ? "bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100"
+            : "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100";
+
+        const stateText = isBooked ? "محجوز" : isBlocked ? "مغلق (اضغط للفتح)" : "متاح (اضغط للقفل)";
+
+        return `
+          <button
+            type="button"
+            ${isBooked ? "disabled" : ""}
+            data-doc-time="${t}"
+            class="doc-slot-toggle p-3 rounded-xl border text-right transition cursor-pointer ${cls}"
+          >
+            <div class="text-xs sm:text-sm font-extrabold">${t}</div>
+            <div class="text-[11px] font-bold mt-0.5">${stateText}</div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".doc-slot-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const t = btn.getAttribute("data-doc-time");
+          const current = getSlotStatusForDateTime(dateStr, t);
+          if (current === "Booked") return;
+          setSlotStatusForDateTime(dateStr, t, current === "Blocked" ? "Open" : "Blocked");
+          saveState();
+          renderDoctorScheduleTab();
+          renderSlots();
+        });
+      });
+
+      const datesMap = {};
+      appState.scheduleSlots.forEach(s => {
+        if (!s.date) return;
+        if (!datesMap[s.date]) datesMap[s.date] = { open: 0, blocked: 0 };
+        if (s.status === "Blocked") datesMap[s.date].blocked += 1;
+        else datesMap[s.date].open += 1;
+      });
+
+      const summaryEl = document.getElementById("customDatesSummary");
+      const dateKeys = Object.keys(datesMap).sort();
+      summaryEl.innerHTML = dateKeys.length
+        ? dateKeys.map(dk => `
+            <button type="button" data-jump-date="${dk}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:border-teal-600 text-xs font-bold text-slate-800 cursor-pointer">
+              📅 ${dk} — مغلق: ${datesMap[dk].blocked}
+            </button>
+          `).join("")
+        : `<span class="text-xs text-slate-500">جميع الأيام مفتوحة بالجدول الافتراضي ما لم تقم بإغلاق يوم أو ساعة محددة.</span>`;
+
+      summaryEl.querySelectorAll("[data-jump-date]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("doctorCalendarDate").value = btn.getAttribute("data-jump-date");
+          renderDoctorScheduleTab();
         });
       });
     }
@@ -809,9 +1055,11 @@ function jsonResponse(obj) {
     function renderSummaryBox() {
       const srv = getSelectedService();
       const name = document.getElementById("ptName")?.value.trim() || "—";
+      const phone = document.getElementById("ptPhone")?.value.trim() || "—";
       document.getElementById("bookingSummaryBox").innerHTML = `
         <div class="flex justify-between"><span class="text-slate-500">المريض:</span><strong class="text-slate-900">${name}</strong></div>
-        <div class="flex justify-between"><span class="text-slate-500">الخدمة:</span><strong class="text-slate-900">${srv.title}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">رقم الموبايل:</span><strong class="text-slate-900">${phone}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">الخدمة:</span><strong class="text-slate-900">${srv.title} (${srv.channel})</strong></div>
         <div class="flex justify-between"><span class="text-slate-500">الميعاد:</span><strong class="text-teal-800">${selectedSlot || "لم يُحدد بعد"}</strong></div>
         <div class="flex justify-between pt-1.5 border-t border-slate-100"><span class="text-slate-700 font-bold">المبلغ المطلوب:</span><strong class="text-base text-emerald-700">${srv.price} جنيه</strong></div>
       `;
@@ -887,6 +1135,18 @@ function jsonResponse(obj) {
       return digits;
     }
 
+    function openPatientConfirmationWhatsapp(visit) {
+      const waPhone = normalizeWhatsappPhone(visit.whatsapp || visit.phone);
+      if (!waPhone) {
+        showToast("تم تأكيد الدفع، لكن لا يوجد رقم واتساب صالح للمريض.");
+        return;
+      }
+      const msg = encodeURIComponent(
+        `مرحباً ${visit.patientName}،\nتم تأكيد حجزك رسمياً في عيادة د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس).\n\n• رقم الملف الطبي: ${visit.patientId}\n• رقم الزيارة / الحجز: ${visit.visitId}\n• نوع الاستشارة: ${visit.serviceType} (${visit.channelUsed})\n• الميعاد المحدد: ${visit.slot}\n• حالة الدفع: مؤكد الدفع ✅\n\nيرجى الاحتفاظ برقم الملف (${visit.patientId}) ورقم الحجز (${visit.visitId}) لسهولة المتابعة والملفات الطبية.`
+      );
+      window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank", "noopener");
+    }
+
     async function postToGas(payload) {
       const url = getGasUrl();
       if (!url) return null;
@@ -904,7 +1164,130 @@ function jsonResponse(obj) {
       }
     }
 
+    async function syncFromGas(isDoctor) {
+      const url = getGasUrl();
+      if (!url) return;
+      try {
+        const endpoint = isDoctor
+          ? `${url}?action=doctorData&pin=${encodeURIComponent(DOCTOR_PIN_CODE)}&_t=${Date.now()}`
+          : `${url}?action=publicData&_t=${Date.now()}`;
+        const res = await fetch(endpoint, { method: "GET" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        if (Array.isArray(data.bookedSlots)) {
+          const mergedBooked = new Set([...appState.bookedSlots, ...data.bookedSlots.filter(Boolean)]);
+          appState.bookedSlots = Array.from(mergedBooked);
+        }
+        if (Array.isArray(data.scheduleSlots) && data.scheduleSlots.length) {
+          appState.scheduleSlots = data.scheduleSlots.map(s => ({
+            date: String(s.Date || s.date || ""),
+            time: String(s.Time || s.time || ""),
+            status: String(s.Status || s.status || "Open"),
+            visitId: String(s.Visit_ID || s.visitId || "")
+          })).filter(s => s.date && s.time);
+        }
+
+        if (isDoctor && Array.isArray(data.visits)) {
+          const sheetVisits = data.visits.map(row => {
+            let parsedOrders = [];
+            try {
+              parsedOrders = row.Doctor_Orders_JSON ? JSON.parse(row.Doctor_Orders_JSON) : [];
+            } catch (_) {
+              parsedOrders = [];
+            }
+            return {
+              visitId: String(row.Visit_ID || ""),
+              patientId: String(row.Patient_ID || ""),
+              patientName: String(row.Patient_Name || ""),
+              phone: String(row.Phone || ""),
+              whatsapp: String(row.WhatsApp || ""),
+              serviceType: String(row.Service_Type || ""),
+              channelUsed: String(row.Channel_Used || ""),
+              price: Number(row.Price || 0),
+              slot: String(row.Slot || ""),
+              complaint: String(row.Complaint || ""),
+              triageAlert: row.Triage_Alert === "عاجل" || row.Triage_Alert === true,
+              paymentStatus: String(row.Payment_Status || "قيد انتظار تأكيد الدفع"),
+              doctorOrders: Array.isArray(parsedOrders) ? parsedOrders : [],
+              doctorNotes: String(row.Doctor_Notes || ""),
+              createdAt: String(row.Created_At || "")
+            };
+          }).filter(v => v.visitId);
+
+          const byId = new Map();
+          appState.visits.forEach(v => byId.set(v.visitId, v));
+          sheetVisits.forEach(sv => {
+            const existing = byId.get(sv.visitId);
+            byId.set(sv.visitId, Object.assign({}, existing || {}, sv));
+          });
+          appState.visits = Array.from(byId.values());
+        }
+
+        if (isDoctor && Array.isArray(data.patients)) {
+          const sheetPatients = data.patients.map(row => ({
+            patientId: String(row.Patient_ID || ""),
+            fullName: String(row.Full_Name || ""),
+            phone: String(row.Phone || ""),
+            whatsapp: String(row.WhatsApp || ""),
+            age: String(row.Age || ""),
+            gender: String(row.Gender || ""),
+            location: String(row.Location || ""),
+            chronic: String(row.Chronic_History || ""),
+            lastVisit: String(row.Last_Visit || "")
+          })).filter(p => p.patientId);
+
+          const pMap = new Map();
+          appState.patients.forEach(p => pMap.set(p.patientId, p));
+          sheetPatients.forEach(sp => {
+            pMap.set(sp.patientId, Object.assign({}, pMap.get(sp.patientId) || {}, sp));
+          });
+          appState.patients = Array.from(pMap.values());
+        }
+
+        saveState();
+        renderSlots();
+        if (isDoctor && !document.getElementById("doctorPortalSection").classList.contains("hidden")) {
+          renderDoctorVisits();
+          renderDoctorScheduleTab();
+          renderDoctorPatients();
+        }
+      } catch (err) {
+        console.warn("Sync fetch notice:", err);
+      }
+    }
+
+    async function deletePatientEverywhere(patientId) {
+      const cleanId = String(patientId || "").trim();
+      if (!cleanId) return;
+
+      const pt = appState.patients.find(p => p.patientId === cleanId);
+      const ptName = pt ? pt.fullName : cleanId;
+      const ok = confirm(`هل أنت متأكد من حذف بيانات (${ptName} — ${cleanId}) وجميع زياراته من التطبيق ومن Google Sheet؟`);
+      if (!ok) return;
+
+      const patientVisits = appState.visits.filter(v => v.patientId === cleanId);
+      const slotsToFree = new Set(patientVisits.map(v => v.slot).filter(Boolean));
+
+      appState.patients = appState.patients.filter(p => p.patientId !== cleanId);
+      appState.visits = appState.visits.filter(v => v.patientId !== cleanId);
+      appState.bookedSlots = appState.bookedSlots.filter(s => !slotsToFree.has(s));
+
+      saveState();
+      renderSlots();
+      renderDoctorVisits();
+      renderDoctorPatients();
+      showToast(`تم حذف بيانات (${ptName}) من التطبيق وجاري الحذف من Google Sheet.`);
+
+      await postToGas({
+        action: "deletePatient",
+        patientId: cleanId
+      });
+    }
+
     async function handleBookingSubmit() {
+      if (isSubmittingBooking) return;
       if (!selectedSlot) {
         showToast("يرجى اختيار ميعاد متاح أولاً.");
         goToStep(3);
@@ -915,123 +1298,137 @@ function jsonResponse(obj) {
         return;
       }
 
-      const srv = getSelectedService();
-      const name = document.getElementById("ptName").value.trim();
-      const phone = document.getElementById("ptPhone").value.trim();
-      const whatsapp = document.getElementById("ptWhatsapp").value.trim();
-      const age = document.getElementById("ptAge").value.trim();
-      const gender = document.getElementById("ptGender").value;
-      const location = document.getElementById("ptLocation").value.trim();
-      const existingIdInput = document.getElementById("ptExistingId").value.trim().toUpperCase();
-      const chronic = document.getElementById("ptChronic").value.trim();
-      const complaint = document.getElementById("ptComplaint").value.trim();
-      const triageAlert = document.getElementById("ptUrgentCheckbox").checked;
+      isSubmittingBooking = true;
+      const submitBtn = document.getElementById("submitBookingBtn");
+      const origBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري تسجيل الحجز...";
 
-      let matchedPatient = appState.patients.find(
-        p => (existingIdInput && p.patientId.toUpperCase() === existingIdInput) || p.phone === phone
-      );
+      try {
+        const srv = getSelectedService();
+        const name = document.getElementById("ptName").value.trim();
+        const phone = document.getElementById("ptPhone").value.trim();
+        const whatsapp = document.getElementById("ptWhatsapp").value.trim();
+        const age = document.getElementById("ptAge").value.trim();
+        const gender = document.getElementById("ptGender").value;
+        const location = document.getElementById("ptLocation").value.trim();
+        const existingIdInput = document.getElementById("ptExistingId").value.trim().toUpperCase();
+        const chronic = document.getElementById("ptChronic").value.trim();
+        const complaint = document.getElementById("ptComplaint").value.trim();
+        const triageAlert = document.getElementById("ptUrgentCheckbox").checked;
 
-      const patientId = matchedPatient ? matchedPatient.patientId : generateNextPatientId();
-      const visitId = "VST-" + Date.now().toString().slice(-6);
+        let matchedPatient = appState.patients.find(
+          p => (existingIdInput && p.patientId.toUpperCase() === existingIdInput) || p.phone === phone
+        );
 
-      const patientObj = {
-        patientId,
-        fullName: name,
-        phone,
-        whatsapp,
-        age,
-        gender,
-        location,
-        chronic,
-        lastVisit: new Date().toLocaleDateString("ar-EG")
-      };
+        const patientId = matchedPatient ? matchedPatient.patientId : (existingIdInput || generateNextPatientId());
+        const visitId = "VST-" + Date.now().toString().slice(-6);
 
-      if (!matchedPatient) {
-        appState.patients.unshift(patientObj);
-      } else {
-        Object.assign(matchedPatient, {
+        const patientObj = {
+          patientId,
           fullName: name,
           phone,
           whatsapp,
           age,
           gender,
           location,
-          chronic: chronic || matchedPatient.chronic,
-          lastVisit: patientObj.lastVisit
+          chronic,
+          lastVisit: new Date().toLocaleDateString("ar-EG")
+        };
+
+        if (!matchedPatient) {
+          appState.patients.unshift(patientObj);
+        } else {
+          Object.assign(matchedPatient, {
+            fullName: name,
+            phone,
+            whatsapp,
+            age,
+            gender,
+            location,
+            chronic: chronic || matchedPatient.chronic,
+            lastVisit: patientObj.lastVisit
+          });
+        }
+
+        const visitObj = {
+          visitId,
+          patientId,
+          patientName: name,
+          phone,
+          whatsapp,
+          serviceType: srv.title,
+          channelUsed: srv.channel,
+          price: srv.price,
+          slot: selectedSlot,
+          complaint,
+          triageAlert,
+          patientFilesCount: patientFilesData.length,
+          paymentStatus: "قيد انتظار تأكيد الدفع",
+          paymentProofName: paymentProofData.name,
+          doctorOrders: [],
+          doctorNotes: "",
+          createdAt: new Date().toLocaleString("ar-EG")
+        };
+
+        appState.visits.unshift(visitObj);
+        if (!appState.bookedSlots.includes(selectedSlot)) {
+          appState.bookedSlots.push(selectedSlot);
+        }
+        saveState();
+
+        // Show confirmation immediately to avoid multi-click delay
+        document.querySelectorAll(".booking-step").forEach(el => el.classList.add("hidden"));
+        document.getElementById("bookingSuccessScreen").classList.remove("hidden");
+        document.getElementById("successDetailsCard").innerHTML = `
+          <div><strong>رقم ملف المريض:</strong> <span class="text-teal-800 font-extrabold">${patientId}</span></div>
+          <div><strong>رقم الزيارة:</strong> ${visitId}</div>
+          <div><strong>الاسم:</strong> ${name}</div>
+          <div><strong>رقم الموبايل:</strong> ${phone}</div>
+          <div><strong>الخدمة:</strong> ${srv.title} (${srv.channel}) — ${srv.price} جنيه</div>
+          <div><strong>الميعاد المحجوز:</strong> ${selectedSlot}</div>
+          <div><strong>حالة الدفع:</strong> <span class="text-amber-700 font-bold">قيد انتظار تأكيد الدفع</span></div>
+        `;
+
+        const waText = encodeURIComponent(
+          `مرحباً دكتور أشرف ماهر سعيد،\nتم تسجيل طلب حجز جديد:\n• رقم الملف: ${patientId}\n• رقم الزيارة: ${visitId}\n• الاسم: ${name}\n• الموبايل: ${phone}\n• الخدمة: ${srv.title} (${srv.channel}) — ${srv.price} جنيه\n• الميعاد: ${selectedSlot}\n• الحالة: قيد انتظار تأكيد الدفع`
+        );
+        const clinicWaNumber = normalizeWhatsappPhone(appState.settings.wallet || "201000000000");
+        document.getElementById("patientWhatsappConfirmLink").href = `https://wa.me/${clinicWaNumber}?text=${waText}`;
+
+        if (!document.getElementById("doctorPortalSection").classList.contains("hidden")) {
+          renderDoctorPortal();
+        }
+        showToast("تم تسجيل طلب الحجز وجاري حفظ الملفات في Google Sheets & Drive.");
+
+        // Background sync to Apps Script
+        const orderFiles = [];
+        patientFilesData.forEach((f, idx) => {
+          orderFiles.push({
+            category: "فحوصات_المريض",
+            fileName: `${visitId}_exam_${idx + 1}_${f.name}`,
+            mimeType: f.mimeType,
+            base64Data: f.base64Data
+          });
         });
-      }
-
-      const visitObj = {
-        visitId,
-        patientId,
-        patientName: name,
-        phone,
-        whatsapp,
-        serviceType: srv.title,
-        channelUsed: srv.channel,
-        price: srv.price,
-        slot: selectedSlot,
-        complaint,
-        triageAlert,
-        patientFilesCount: patientFilesData.length,
-        paymentStatus: "قيد انتظار تأكيد الدفع",
-        paymentProofName: paymentProofData.name,
-        doctorOrders: [],
-        doctorNotes: "",
-        createdAt: new Date().toLocaleString("ar-EG")
-      };
-
-      appState.visits.unshift(visitObj);
-      if (!appState.bookedSlots.includes(selectedSlot)) {
-        appState.bookedSlots.push(selectedSlot);
-      }
-
-      saveState();
-
-      const orderFiles = [];
-      patientFilesData.forEach((f, idx) => {
         orderFiles.push({
-          category: "فحوصات_المريض",
-          fileName: `${visitId}_exam_${idx + 1}_${f.name}`,
-          mimeType: f.mimeType,
-          base64Data: f.base64Data
+          category: "إيصال_الدفع",
+          fileName: `${visitId}_proof_${paymentProofData.name}`,
+          mimeType: paymentProofData.mimeType,
+          base64Data: paymentProofData.base64Data
         });
-      });
-      orderFiles.push({
-        category: "إيصال_الدفع",
-        fileName: `${visitId}_proof_${paymentProofData.name}`,
-        mimeType: paymentProofData.mimeType,
-        base64Data: paymentProofData.base64Data
-      });
 
-      await postToGas({
-        action: "createBooking",
-        patient: patientObj,
-        visit: visitObj,
-        orderFiles
-      });
-
-      document.querySelectorAll(".booking-step").forEach(el => el.classList.add("hidden"));
-      document.getElementById("bookingSuccessScreen").classList.remove("hidden");
-      document.getElementById("successDetailsCard").innerHTML = `
-        <div><strong>رقم ملف المريض:</strong> <span class="text-teal-800 font-extrabold">${patientId}</span></div>
-        <div><strong>رقم الزيارة:</strong> ${visitId}</div>
-        <div><strong>الاسم:</strong> ${name}</div>
-        <div><strong>الخدمة:</strong> ${srv.title} (${srv.price} جنيه)</div>
-        <div><strong>الميعاد المحجوز:</strong> ${selectedSlot}</div>
-        <div><strong>حالة الدفع:</strong> <span class="text-amber-700 font-bold">قيد انتظار تأكيد الدفع</span></div>
-      `;
-
-      const waText = encodeURIComponent(
-        `مرحباً دكتور أشرف ماهر سعيد،\nتم تسجيل طلب حجز جديد:\n• رقم الملف: ${patientId}\n• رقم الزيارة: ${visitId}\n• الاسم: ${name}\n• الخدمة: ${srv.title} (${srv.price} جنيه)\n• الميعاد: ${selectedSlot}\n• الحالة: قيد انتظار تأكيد الدفع`
-      );
-      const clinicWaNumber = normalizeWhatsappPhone(appState.settings.wallet || "201000000000");
-      document.getElementById("patientWhatsappConfirmLink").href = `https://wa.me/${clinicWaNumber}?text=${waText}`;
-
-      if (!document.getElementById("doctorPortalSection").classList.contains("hidden")) {
-        renderDoctorPortal();
+        await postToGas({
+          action: "createBooking",
+          patient: patientObj,
+          visit: visitObj,
+          orderFiles
+        });
+      } finally {
+        isSubmittingBooking = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = origBtnText;
       }
-      showToast("تم تأكيد حجز الميعاد وتسجيل الطلب بنجاح.");
     }
 
     function openDoctorPinModal() {
@@ -1051,6 +1448,7 @@ function jsonResponse(obj) {
       closeDoctorPinModal();
       document.getElementById("doctorPortalSection").classList.remove("hidden");
       renderDoctorPortal();
+      syncFromGas(true);
       document.getElementById("doctorPortalSection").scrollIntoView({ behavior: "smooth" });
       showToast("مرحباً دكتور أشرف، تم فتح بوابة الطبيب.");
     }
@@ -1072,6 +1470,7 @@ function jsonResponse(obj) {
       document.getElementById("gasCodePre").textContent = GAS_TEMPLATE_CODE;
 
       renderDoctorVisits();
+      renderDoctorScheduleTab();
       renderDoctorPatients();
     }
 
@@ -1088,7 +1487,7 @@ function jsonResponse(obj) {
 
       const listEl = document.getElementById("doctorVisitsList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">لا توجد حجوزات مسجلة حتى الآن.</div>`;
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">لا توجد حجوزات مسجلة حتى الآن. اضغط "مزامنة من Google Sheet" لسحب أي حجز جديد.</div>`;
         return;
       }
 
@@ -1125,7 +1524,7 @@ function jsonResponse(obj) {
                   ${v.triageAlert ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">⚠️ تنبيه حالة</span>` : ""}
                 </div>
                 <p class="text-xs text-slate-600">
-                  <strong>الخدمة:</strong> ${v.serviceType} (${v.price} جنيه) • <strong>الميعاد:</strong> ${v.slot} • <strong>موبايل:</strong> ${v.phone} • <strong>واتساب:</strong> ${v.whatsapp}
+                  <strong>الخدمة:</strong> ${v.serviceType} ${v.channelUsed ? `(${v.channelUsed})` : ""} ${v.price ? `• ${v.price} جنيه` : ""} • <strong>الميعاد:</strong> ${v.slot} • <strong>موبايل:</strong> ${v.phone} • <strong>واتساب:</strong> ${v.whatsapp}
                 </p>
                 <p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200 mt-1.5">
                   <strong>الشكوى:</strong> ${v.complaint}
@@ -1135,10 +1534,13 @@ function jsonResponse(obj) {
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-extrabold px-3 py-1 rounded-full ${statusBadgeClass}">${v.paymentStatus}</span>
                 <button type="button" data-confirm-pay="${v.visitId}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
-                  ✓ تأكيد الدفع
+                  ✓ تأكيد الدفع + واتساب
                 </button>
                 <button type="button" data-cancel-visit="${v.visitId}" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
                   إلغاء الحجز
+                </button>
+                <button type="button" data-delete-patient="${v.patientId}" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold cursor-pointer">
+                  🗑️ حذف المريض بالكامل
                 </button>
               </div>
             </div>
@@ -1184,7 +1586,7 @@ function jsonResponse(obj) {
           visit.paymentStatus = "مؤكد الدفع";
           saveState();
           renderDoctorVisits();
-          showToast("تم تأكيد دفع الزيارة.");
+          openPatientConfirmationWhatsapp(visit);
         });
       });
 
@@ -1199,6 +1601,12 @@ function jsonResponse(obj) {
           renderSlots();
           renderDoctorVisits();
           showToast("تم إلغاء الحجز وإتاحة الميعاد مرة أخرى.");
+        });
+      });
+
+      listEl.querySelectorAll("[data-delete-patient]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          deletePatientEverywhere(btn.getAttribute("data-delete-patient"));
         });
       });
 
@@ -1262,7 +1670,7 @@ function jsonResponse(obj) {
             .join("\n");
 
           const msg = encodeURIComponent(
-            `مرحباً ${visit.patientName} (ملف رقم: ${visit.patientId})\nتفاصيل الأوامر الطبية من عيادة د. أشرف ماهر سعيد لزيارة (${visit.slot}):\n${ordersList || "لا توجد مرفقات إضافية."}`
+            `مرحباً ${visit.patientName} (ملف رقم: ${visit.patientId} | زيارة: ${visit.visitId})\nتفاصيل الأوامر الطبية من عيادة د. أشرف ماهر سعيد (أستاذ الجراحة العامة جامعة عين شمس) لزيارة (${visit.slot}):\n${ordersList || "لا توجد مرفقات إضافية."}`
           );
           window.open(`https://wa.me/${waPhone}?text=${msg}`, "_blank", "noopener");
         });
@@ -1280,17 +1688,28 @@ function jsonResponse(obj) {
         const ptVisits = appState.visits.filter(v => v.patientId === p.patientId);
         return `
           <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">${p.patientId}</span>
               <span class="text-xs text-slate-500">آخر زيارة: ${p.lastVisit || "—"}</span>
             </div>
             <h4 class="text-base font-extrabold text-slate-900">${p.fullName}</h4>
             <p class="text-xs text-slate-600">موبايل: ${p.phone} • واتساب: ${p.whatsapp} • السن: ${p.age} • النوع: ${p.gender} • المحافظة: ${p.location}</p>
             ${p.chronic ? `<p class="text-xs text-amber-800 bg-amber-50 px-3 py-1.5 rounded-lg">تاريخ مرضي/أدوية: ${p.chronic}</p>` : ""}
-            <div class="text-xs font-bold text-teal-800 pt-1">عدد الزيارات المسجلة: ${ptVisits.length}</div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+              <span class="text-xs font-bold text-teal-800">عدد الزيارات: ${ptVisits.length}</span>
+              <button type="button" data-delete-patient="${p.patientId}" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
+                🗑️ حذف المريض بالكامل
+              </button>
+            </div>
           </div>
         `;
       }).join("");
+
+      container.querySelectorAll("[data-delete-patient]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          deletePatientEverywhere(btn.getAttribute("data-delete-patient"));
+        });
+      });
     }
 
     function handleSaveSettings() {
@@ -1328,6 +1747,14 @@ function jsonResponse(obj) {
       });
     });
 
+    document.querySelectorAll(".followup-channel-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedFollowupChannel = btn.getAttribute("data-followup-channel");
+        renderServices();
+        renderSummaryBox();
+      });
+    });
+
     document.getElementById("toStep2Btn").addEventListener("click", () => goToStep(2));
     document.getElementById("backToStep1Btn").addEventListener("click", () => goToStep(1));
     document.getElementById("toStep3Btn").addEventListener("click", () => {
@@ -1343,7 +1770,63 @@ function jsonResponse(obj) {
     });
     document.getElementById("backToStep3Btn").addEventListener("click", () => goToStep(3));
 
+    document.getElementById("copyPhoneToWhatsappBtn").addEventListener("click", () => {
+      const phoneVal = document.getElementById("ptPhone").value.trim();
+      if (!phoneVal) {
+        showToast("اكتب رقم الموبايل الأول ثم اضغط نسخ للواتساب.");
+        return;
+      }
+      document.getElementById("ptWhatsapp").value = phoneVal;
+      showToast("تم نسخ رقم الموبايل إلى خانة الواتساب.");
+    });
+
+    document.getElementById("patientCalendarDate").addEventListener("change", () => {
+      selectedSlot = "";
+      renderSlots();
+      renderSummaryBox();
+    });
+
+    document.getElementById("doctorCalendarDate").addEventListener("change", renderDoctorScheduleTab);
+
+    document.getElementById("openFullDayBtn").addEventListener("click", () => {
+      const dateStr = document.getElementById("doctorCalendarDate").value || getTodayISO();
+      DEFAULT_DAY_TIMES.forEach(t => {
+        if (getSlotStatusForDateTime(dateStr, t) !== "Booked") {
+          setSlotStatusForDateTime(dateStr, t, "Open");
+        }
+      });
+      saveState();
+      renderDoctorScheduleTab();
+      renderSlots();
+      showToast(`تم فتح يوم ${dateStr} بالكامل.`);
+    });
+
+    document.getElementById("closeFullDayBtn").addEventListener("click", () => {
+      const dateStr = document.getElementById("doctorCalendarDate").value || getTodayISO();
+      DEFAULT_DAY_TIMES.forEach(t => {
+        if (getSlotStatusForDateTime(dateStr, t) !== "Booked") {
+          setSlotStatusForDateTime(dateStr, t, "Blocked");
+        }
+      });
+      if (selectedSlot.startsWith(dateStr + " | ")) selectedSlot = "";
+      saveState();
+      renderDoctorScheduleTab();
+      renderSlots();
+      showToast(`تم إغلاق يوم ${dateStr} بالكامل.`);
+    });
+
+    document.getElementById("saveScheduleBtn").addEventListener("click", async () => {
+      saveState();
+      await postToGas({
+        action: "saveSchedule",
+        scheduleSlots: appState.scheduleSlots
+      });
+      renderSlots();
+      showToast("تم حفظ جدول المواعيد وتحديثه في صفحة الحجز.");
+    });
+
     document.getElementById("ptName").addEventListener("input", renderSummaryBox);
+    document.getElementById("ptPhone").addEventListener("input", renderSummaryBox);
 
     document.getElementById("ptFilesInput").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
@@ -1421,9 +1904,10 @@ function jsonResponse(obj) {
     });
 
     document.getElementById("visitSearchInput").addEventListener("input", renderDoctorVisits);
-    document.getElementById("refreshDoctorDataBtn").addEventListener("click", () => {
+    document.getElementById("refreshDoctorDataBtn").addEventListener("click", async () => {
+      await syncFromGas(true);
       renderDoctorPortal();
-      showToast("تم تحديث بيانات اللوحة.");
+      showToast("تمت مزامنة البيانات من Google Sheet.");
     });
     document.getElementById("saveSettingsBtn").addEventListener("click", handleSaveSettings);
 
@@ -1448,14 +1932,18 @@ function jsonResponse(obj) {
     });
 
     // Initial Boot
+    document.getElementById("patientCalendarDate").value = getTodayISO();
+    document.getElementById("doctorCalendarDate").value = getTodayISO();
     renderServices();
     renderSlots();
     renderPaymentInfo();
+    syncFromGas(false);
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("doctor") === "ashraf" || localStorage.getItem(STORAGE_KEYS.unlocked) === "1") {
       document.getElementById("doctorPortalSection").classList.remove("hidden");
       renderDoctorPortal();
+      syncFromGas(true);
     }
   </script>
 </body>
