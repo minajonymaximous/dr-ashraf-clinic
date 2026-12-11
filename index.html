@@ -268,7 +268,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">الخطوة 3: اختر التاريخ والميعاد المتاح</h3>
-            <p class="text-sm text-slate-500">اختر اليوم من الكالندر لعرض الساعات المفتوحة وغير المحجوزة.</p>
+            <p class="text-sm text-slate-500">اختر اليوم من الكالندر لعرض الساعات المفتوحة (صباحاً / مساءً) وغير المحجوزة.</p>
           </div>
           <div class="flex items-center gap-2">
             <label for="patientCalendarDate" class="text-xs font-bold text-slate-700">التاريخ:</label>
@@ -414,37 +414,45 @@
 
       <!-- Tab 1: Visits & Multi-Item Doctor Orders -->
       <div id="doc-tab-visits" class="doc-tab-panel space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
           <input id="visitSearchInput" type="text" class="w-full sm:w-80 rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" />
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-visit-filter="all" class="visit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-700 text-white cursor-pointer">الكل</button>
+            <button type="button" data-visit-filter="active" class="visit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">قيد العمل</button>
+            <button type="button" data-visit-filter="done" class="visit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">مكتمل (Done)</button>
+          </div>
           <div id="visitsStatsBadge" class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl"></div>
         </div>
         <div id="doctorVisitsList" class="space-y-4"></div>
       </div>
 
-      <!-- Tab 2: Calendar Date & Slot Management -->
+      <!-- Tab 2: Calendar Date & Slot Management (24 Hours صباحاً / مساءً + Weekly Open) -->
       <div id="doc-tab-schedule" class="doc-tab-panel hidden space-y-5">
         <div class="p-4 sm:p-5 rounded-2xl bg-teal-50/60 border border-teal-200 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-base">التحكم في التواريخ والساعات المتاحة للمرضى</h3>
-              <p class="text-xs text-slate-600">اختر التاريخ، واضغط على أي ساعة لفتحها أو إغلاقها، أو أغلق/افتح اليوم بالكامل.</p>
+              <h3 class="font-extrabold text-slate-900 text-base">التحكم في التواريخ والساعات المتاحة (24 ساعة — صباحاً / مساءً)</h3>
+              <p class="text-xs text-slate-600">اختر التاريخ، واضغط على أي ساعة لفتحها أو إغلاقها، أو افتح أسبوع كامل (7 أيام) بضغطة واحدة.</p>
             </div>
             <div class="flex items-center gap-2">
-              <label for="doctorCalendarDate" class="text-xs font-bold text-slate-700">اختر التاريخ:</label>
+              <label for="doctorCalendarDate" class="text-xs font-bold text-slate-700">تاريخ البداية:</label>
               <input id="doctorCalendarDate" type="date" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold bg-white" />
             </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
             <button type="button" id="openFullDayBtn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
-              ✓ فتح اليوم بالكامل
+              ✓ فتح اليوم بالكامل (24 ساعة)
             </button>
             <button type="button" id="closeFullDayBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
-              ✕ إغلاق اليوم بالكامل (مشغول / عمليات)
+              ✕ إغلاق اليوم بالكامل
+            </button>
+            <button type="button" id="openFullWeekBtn" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">
+              📅 فتح أسبوع كامل (7 أيام — كل الساعات)
             </button>
           </div>
 
-          <div id="doctorDaySlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+          <div id="doctorDaySlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2"></div>
         </div>
 
         <div class="space-y-2">
@@ -597,7 +605,18 @@
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzt0tV9YAPx95xbSo6DJw9SUZrrnkwm63MfxBq8pM4MDHGteVp78_Nak1h3X3tSASA7ew/exec";
     const DOCTOR_PIN_CODE = "ashraf2026";
     const DRIVE_FOLDER_ID = "1pwdKDpddMuG6_P9AN-IVnJLSD3FvQhvc";
-    const DEFAULT_DAY_TIMES = ["05:00 م", "06:00 م", "07:00 م", "08:00 م", "09:00 م"];
+
+    function build24HourArabicSlots() {
+      const list = [];
+      for (let h = 0; h < 24; h++) {
+        const period = h < 12 ? "صباحاً" : "مساءً";
+        const hour12 = h % 12 === 0 ? 12 : h % 12;
+        list.push(`${String(hour12).padStart(2, "0")}:00 ${period}`);
+      }
+      return list;
+    }
+
+    const DEFAULT_DAY_TIMES = build24HourArabicSlots();
 
     const STORAGE_KEYS = {
       state: "ashraf_clinic_state_v1",
@@ -876,6 +895,15 @@ function jsonResponse(obj) {
       return `${y}-${m}-${d}`;
     }
 
+    function addDaysISO(dateStr, daysToAdd) {
+      const parts = String(dateStr || getTodayISO()).split("-").map(Number);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, (parts[2] || 1) + Number(daysToAdd || 0));
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      const d = String(dt.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.state);
@@ -912,6 +940,8 @@ function jsonResponse(obj) {
     let deferredInstallPrompt = null;
     let isSubmittingBooking = false;
     let liveSyncInterval = null;
+    let activeVisitFilter = "all";
+    const expandedDoneVisitIds = new Set();
 
     function getGasUrl() {
       return (localStorage.getItem(STORAGE_KEYS.gasUrl) || DEFAULT_GAS_URL).trim();
@@ -1069,16 +1099,16 @@ function jsonResponse(obj) {
         const isSelected = selectedSlot === slotLabel;
 
         if (status === "Booked") {
-          return `<button type="button" disabled class="py-2.5 px-3 rounded-xl text-xs font-bold bg-slate-200 text-slate-400 line-through cursor-not-allowed">${t} (محجوز)</button>`;
+          return `<button type="button" disabled class="py-2 px-2.5 rounded-xl text-xs font-bold bg-slate-200 text-slate-400 line-through cursor-not-allowed">${t} (محجوز)</button>`;
         }
         if (status === "Blocked") {
-          return `<button type="button" disabled class="py-2.5 px-3 rounded-xl text-xs font-bold bg-rose-50 text-rose-400 border border-rose-200 cursor-not-allowed">${t} (مغلق)</button>`;
+          return `<button type="button" disabled class="py-2 px-2.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-400 border border-rose-200 cursor-not-allowed">${t} (مغلق)</button>`;
         }
         return `
           <button
             type="button"
             data-slot="${slotLabel}"
-            class="slot-btn py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+            class="slot-btn py-2 px-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
               isSelected
                 ? "bg-teal-700 text-white border-teal-700 shadow-sm"
                 : "bg-emerald-50/80 hover:bg-emerald-100 text-emerald-900 border-emerald-200"
@@ -1089,10 +1119,10 @@ function jsonResponse(obj) {
 
       container.innerHTML = `
         <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-          <span class="text-xs sm:text-sm font-extrabold text-slate-800">المواعيد المتاحة ليوم: ${dateStr}</span>
+          <span class="text-xs sm:text-sm font-extrabold text-slate-800">المواعيد المتاحة ليوم: ${dateStr} (صباحاً / مساءً)</span>
           <span class="text-xs text-slate-500">اختر ساعة واحدة</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">${timeButtons}</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">${timeButtons}</div>
       `;
 
       container.querySelectorAll(".slot-btn").forEach(btn => {
@@ -1128,10 +1158,10 @@ function jsonResponse(obj) {
             type="button"
             ${isBooked ? "disabled" : ""}
             data-doc-time="${t}"
-            class="doc-slot-toggle p-3 rounded-xl border text-right transition cursor-pointer ${cls}"
+            class="doc-slot-toggle p-2.5 rounded-xl border text-right transition cursor-pointer ${cls}"
           >
-            <div class="text-xs sm:text-sm font-extrabold">${t}</div>
-            <div class="text-[11px] font-bold mt-0.5">${stateText}</div>
+            <div class="text-xs font-extrabold">${t}</div>
+            <div class="text-[10px] font-bold mt-0.5">${stateText}</div>
           </button>
         `;
       }).join("");
@@ -1164,7 +1194,7 @@ function jsonResponse(obj) {
               📅 ${dk} — مغلق: ${datesMap[dk].blocked}
             </button>
           `).join("")
-        : `<span class="text-xs text-slate-500">جميع الأيام مفتوحة بالجدول الافتراضي ما لم تقم بإغلاق يوم أو ساعة محددة.</span>`;
+        : `<span class="text-xs text-slate-500">جميع الساعات الـ 24 (صباحاً / مساءً) متاحة افتراضياً ما لم تقم بإغلاق ساعة أو يوم.</span>`;
 
       summaryEl.querySelectorAll("[data-jump-date]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -1375,9 +1405,11 @@ function jsonResponse(obj) {
             const mergedOrders = (sv.doctorOrders && sv.doctorOrders.length)
               ? sv.doctorOrders
               : ((existing && existing.doctorOrders) || []);
+            const isDoneVal = Boolean(existing && existing.isDone);
             byId.set(sv.visitId, Object.assign({}, existing || {}, sv, {
               doctorOrders: mergedOrders,
-              visitFolderUrl: sv.visitFolderUrl || (existing && existing.visitFolderUrl) || ""
+              visitFolderUrl: sv.visitFolderUrl || (existing && existing.visitFolderUrl) || "",
+              isDone: isDoneVal
             }));
           });
           appState.visits = Array.from(byId.values());
@@ -1542,6 +1574,7 @@ function jsonResponse(obj) {
           paymentStatus: "قيد انتظار تأكيد الدفع",
           paymentProofName: paymentProofData.name,
           visitFolderUrl: "",
+          isDone: false,
           doctorOrders: [],
           doctorNotes: "",
           createdAt: new Date().toLocaleString("ar-EG")
@@ -1655,22 +1688,51 @@ function jsonResponse(obj) {
 
     function renderDoctorVisits() {
       const q = (document.getElementById("visitSearchInput").value || "").trim().toLowerCase();
-      const filtered = appState.visits.filter(v =>
-        !q ||
-        String(v.patientName || "").toLowerCase().includes(q) ||
-        String(v.patientId || "").toLowerCase().includes(q) ||
-        String(v.phone || "").toLowerCase().includes(q)
-      );
+      const filtered = appState.visits.filter(v => {
+        const matchesQuery =
+          !q ||
+          String(v.patientName || "").toLowerCase().includes(q) ||
+          String(v.patientId || "").toLowerCase().includes(q) ||
+          String(v.phone || "").toLowerCase().includes(q);
+        if (!matchesQuery) return false;
+        if (activeVisitFilter === "active") return !v.isDone;
+        if (activeVisitFilter === "done") return Boolean(v.isDone);
+        return true;
+      });
 
-      document.getElementById("visitsStatsBadge").textContent = `إجمالي الزيارات: ${appState.visits.length} | المعروض: ${filtered.length}`;
+      const doneCount = appState.visits.filter(v => v.isDone).length;
+      document.getElementById("visitsStatsBadge").textContent = `إجمالي الزيارات: ${appState.visits.length} | مكتمل: ${doneCount} | المعروض: ${filtered.length}`;
 
       const listEl = document.getElementById("doctorVisitsList");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">لا توجد حجوزات مسجلة حتى الآن. جاري المزامنة اللحظية مع Google Sheet.</div>`;
+        listEl.innerHTML = `<div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-500">لا توجد زيارات مطابقة للفلتر أو البحث الحالي.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map(v => {
+        const isCollapsedDone = Boolean(v.isDone) && !expandedDoneVisitIds.has(v.visitId);
+
+        if (isCollapsedDone) {
+          return `
+            <div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3" data-visit-id="${v.visitId}">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">✓ تم (Done)</span>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">${v.patientId}</span>
+                <span class="text-sm font-extrabold text-slate-900">${v.patientName}</span>
+                <span class="text-xs text-slate-600">• ${v.slot}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-reopen-done="${v.visitId}" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold cursor-pointer">
+                  فتح / عرض
+                </button>
+                <button type="button" data-undo-done="${v.visitId}" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">
+                  إرجاع لقيد العمل
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
         const orders = Array.isArray(v.doctorOrders) ? v.doctorOrders : [];
         const ordersHtml = orders.length
           ? orders.map((o, idx) => {
@@ -1713,6 +1775,7 @@ function jsonResponse(obj) {
                   <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">${v.patientId}</span>
                   <h4 class="text-base font-extrabold text-slate-900">${v.patientName}</h4>
                   <span class="text-xs text-slate-500">(${v.visitId})</span>
+                  ${v.isDone ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">✓ تم (Done)</span>` : ""}
                   ${v.triageAlert ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">⚠️ تنبيه حالة</span>` : ""}
                 </div>
                 <p class="text-xs text-slate-600">
@@ -1725,6 +1788,9 @@ function jsonResponse(obj) {
 
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-extrabold px-3 py-1 rounded-full ${statusBadgeClass}">${v.paymentStatus}</span>
+                <button type="button" data-mark-done="${v.visitId}" class="px-3 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer">
+                  ✓ تم إنهاء الكشف (Done)
+                </button>
                 <button type="button" data-confirm-pay="${v.visitId}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
                   ✓ تأكيد الدفع + واتساب
                 </button>
@@ -1769,6 +1835,40 @@ function jsonResponse(obj) {
           </div>
         `;
       }).join("");
+
+      listEl.querySelectorAll("[data-mark-done]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-mark-done");
+          const visit = appState.visits.find(x => x.visitId === vid);
+          if (!visit) return;
+          visit.isDone = true;
+          expandedDoneVisitIds.delete(vid);
+          saveState();
+          renderDoctorVisits();
+          showToast(`تم تسجيل حالة (${visit.patientName}) كـ Done وحفظ بياناته.`);
+        });
+      });
+
+      listEl.querySelectorAll("[data-reopen-done]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-reopen-done");
+          expandedDoneVisitIds.add(vid);
+          renderDoctorVisits();
+        });
+      });
+
+      listEl.querySelectorAll("[data-undo-done]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vid = btn.getAttribute("data-undo-done");
+          const visit = appState.visits.find(x => x.visitId === vid);
+          if (!visit) return;
+          visit.isDone = false;
+          expandedDoneVisitIds.delete(vid);
+          saveState();
+          renderDoctorVisits();
+          showToast(`تم إرجاع (${visit.patientName}) إلى قائمة قيد العمل.`);
+        });
+      });
 
       listEl.querySelectorAll("[data-confirm-pay]").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2006,6 +2106,17 @@ function jsonResponse(obj) {
       });
     });
 
+    document.querySelectorAll(".visit-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeVisitFilter = btn.getAttribute("data-visit-filter");
+        document.querySelectorAll(".visit-filter-btn").forEach(b => {
+          b.className = "visit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+        });
+        btn.className = "visit-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-700 text-white cursor-pointer";
+        renderDoctorVisits();
+      });
+    });
+
     document.querySelectorAll(".followup-channel-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         selectedFollowupChannel = btn.getAttribute("data-followup-channel");
@@ -2065,7 +2176,7 @@ function jsonResponse(obj) {
       saveState();
       renderDoctorScheduleTab();
       renderSlots();
-      showToast(`تم فتح يوم ${dateStr} بالكامل.`);
+      showToast(`تم فتح يوم ${dateStr} بالكامل (24 ساعة).`);
     });
 
     document.getElementById("closeFullDayBtn").addEventListener("click", () => {
@@ -2080,6 +2191,26 @@ function jsonResponse(obj) {
       renderDoctorScheduleTab();
       renderSlots();
       showToast(`تم إغلاق يوم ${dateStr} بالكامل.`);
+    });
+
+    document.getElementById("openFullWeekBtn").addEventListener("click", async () => {
+      const startDate = document.getElementById("doctorCalendarDate").value || getTodayISO();
+      for (let d = 0; d < 7; d++) {
+        const dayStr = addDaysISO(startDate, d);
+        DEFAULT_DAY_TIMES.forEach(t => {
+          if (getSlotStatusForDateTime(dayStr, t) !== "Booked") {
+            setSlotStatusForDateTime(dayStr, t, "Open");
+          }
+        });
+      }
+      saveState();
+      renderDoctorScheduleTab();
+      renderSlots();
+      await postToGas({
+        action: "saveSchedule",
+        scheduleSlots: appState.scheduleSlots
+      });
+      showToast(`تم فتح أسبوع كامل (7 أيام) ابتداءً من ${startDate}.`);
     });
 
     document.getElementById("saveScheduleBtn").addEventListener("click", async () => {
